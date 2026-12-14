@@ -38,11 +38,13 @@
             transition: 0.3s ease;
         }
 
-        /* NAVIGATION */
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
         }
+
+        /* =================================
+           NAVIGATION
+        ================================= */
 
         header {
             position: sticky;
@@ -137,7 +139,39 @@
             color: #101510;
         }
 
-        /* HOME / HERO */
+        /* =================================
+           PAGE TRANSITIONS
+        ================================= */
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active-page {
+            display: block;
+            animation: pageFade 0.55s ease both;
+        }
+
+        .hero.page-view.active-page {
+            display: flex;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =================================
+           HOME / HERO
+        ================================= */
+
         .hero {
             position: relative;
             min-height: 85vh;
@@ -202,6 +236,7 @@
         }
 
         /* PROFILE PICTURE */
+
         .hero-photo-wrap {
             display: flex;
             justify-content: center;
@@ -244,6 +279,7 @@
         }
 
         /* BUTTONS */
+
         .hero-buttons {
             margin-top: 30px;
             display: flex;
@@ -252,6 +288,7 @@
         }
 
         .btn {
+            display: inline-block;
             padding: 12px 25px;
             border-radius: 7px;
             text-decoration: none;
@@ -273,8 +310,12 @@
             opacity: 0.85;
         }
 
-        /* GENERAL SECTIONS */
+        /* =================================
+           GENERAL SECTIONS
+        ================================= */
+
         .section {
+            min-height: 75vh;
             padding: 80px 10%;
         }
 
@@ -294,7 +335,10 @@
             background: #141d15;
         }
 
-        /* SKILLS */
+        /* =================================
+           SKILLS
+        ================================= */
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(
@@ -321,7 +365,10 @@
             border-color: var(--purple);
         }
 
-        /* PROJECTS */
+        /* =================================
+           PROJECTS
+        ================================= */
+
         .project-card {
             background: var(--card);
             padding: 25px;
@@ -349,6 +396,7 @@
         }
 
         /* MIDTERM TASK DROPDOWN */
+
         .midterm-card {
             max-width: 750px;
             margin-top: 30px;
@@ -408,25 +456,10 @@
             margin-bottom: 10px;
         }
 
-        /* EDUCATION */
-        .timeline-item {
-            background: var(--card);
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
+        /* =================================
+           HOBBIES
+        ================================= */
 
-        .timeline-item h3 {
-            color: var(--purple);
-        }
-
-        .timeline-item span {
-            color: var(--accent-light);
-            font-size: 14px;
-        }
-
-        /* HOBBIES */
         .hobby-grid {
             display: grid;
             grid-template-columns: repeat(
@@ -466,7 +499,10 @@
             color: var(--muted);
         }
 
-        /* CONTACT SECTION */
+        /* =================================
+           CONTACT
+        ================================= */
+
         .contact-section {
             text-align: center;
         }
@@ -543,14 +579,21 @@
             color: var(--muted);
         }
 
-        /* MOBILE RESPONSIVENESS */
-        @media (max-width: 600px) {
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
+        /* =================================
+           FOOTER
+        ================================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #080d09;
+            color: #9aa69a;
         }
 
-        /* RESPONSIVE NAVIGATION */
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
         @media (max-width: 1000px) {
             .navbar {
                 padding: 14px 6%;
@@ -590,15 +633,6 @@
             }
         }
 
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #080d09;
-            color: #9aa69a;
-        }
-
-        /* MOBILE RESPONSIVENESS */
         @media (max-width: 768px) {
             .hero {
                 min-height: auto;
@@ -633,14 +667,35 @@
                 padding: 60px 7%;
             }
         }
+
+        @media (max-width: 600px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- =================================
+         NAVIGATION
+    ================================= -->
+
     <header>
         <nav class="navbar">
+
             <a href="#home" class="logo">Yurizz-sudo.</a>
 
             <button
@@ -661,16 +716,22 @@
                 <li><a href="#github">⌘ Repository</a></li>
                 <li><a href="#contact">✉ Contact</a></li>
             </ul>
+
         </nav>
     </header>
 
     <main>
 
-        <!-- HOME -->
-        <section id="home" class="hero">
+        <!-- =================================
+             HOME PAGE
+        ================================= -->
+
+        <section id="home" class="hero page-view active-page">
+
             <div class="hero-content">
 
                 <div class="hero-text">
+
                     <p class="subtitle">HELLO, I'M</p>
 
                     <h1>JOHN YURI B. QUIZON</h1>
@@ -685,6 +746,7 @@
                     </p>
 
                     <div class="hero-buttons">
+
                         <a href="#projects" class="btn primary">
                             View My Projects
                         </a>
@@ -692,23 +754,32 @@
                         <a href="#contact" class="btn secondary">
                             Contact Me
                         </a>
+
                     </div>
+
                 </div>
 
                 <!-- PROFILE PICTURE -->
+
                 <div class="hero-photo-wrap">
+
                     <img
                         src="AboutMe.md/Profile.png"
                         alt="Portrait of John Yuri B. Quizon"
-                        class="hero-photo"
-                    >
+                        class="hero-photo">
+
                 </div>
 
             </div>
+
         </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="section">
+        <!-- =================================
+             ABOUT PAGE
+        ================================= -->
+
+        <section id="about" class="section page-view">
+
             <h2>🌟 About Me</h2>
 
             <p>
@@ -724,22 +795,34 @@ I believe there's always something new to learn, whether through experiences, ch
 
 A little bit of everything, always learning, and always finding my own way.
             </p>
+
         </section>
 
-        <!-- SKILLS -->
-        <section id="skills" class="section alternate">
+        <!-- =================================
+             SKILLS PAGE
+        ================================= -->
+
+        <section id="skills" class="section alternate page-view">
+
             <h2>🛠️ My Skills</h2>
 
             <div class="skills-grid">
+
                 <div class="skill">HTML</div>
                 <div class="skill">Java</div>
                 <div class="skill">GitHub</div>
                 <div class="skill">VS Code</div>
+
             </div>
+
         </section>
 
-        <!-- PROJECTS -->
-        <section id="projects" class="section">
+        <!-- =================================
+             PROJECTS PAGE
+        ================================= -->
+
+        <section id="projects" class="section page-view">
+
             <h2>💻 My GitHub Projects</h2>
 
             <p>
@@ -749,13 +832,17 @@ A little bit of everything, always learning, and always finding my own way.
             <div class="project-card midterm-card">
 
                 <details>
+
                     <summary>📁 My Midterm Task</summary>
 
                     <div class="activity-list">
 
                         <!-- ACTIVITY 1 -->
+
                         <div class="activity-item">
+
                             <h3>Activity 1</h3>
+
                             <p>Three-Dimensional Array</p>
 
                             <a
@@ -764,11 +851,15 @@ A little bit of everything, always learning, and always finding my own way.
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
+
                         </div>
 
                         <!-- ACTIVITY 2 -->
+
                         <div class="activity-item">
+
                             <h3>Activity 2</h3>
+
                             <p>Two-Dimensional Array</p>
 
                             <a
@@ -777,11 +868,15 @@ A little bit of everything, always learning, and always finding my own way.
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
+
                         </div>
 
                         <!-- ACTIVITY 3 -->
+
                         <div class="activity-item">
+
                             <h3>Activity 3</h3>
+
                             <p>Methods - Grade Computation</p>
 
                             <a
@@ -790,16 +885,23 @@ A little bit of everything, always learning, and always finding my own way.
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
+
                         </div>
 
                     </div>
+
                 </details>
 
             </div>
+
         </section>
 
-        <!-- HOBBIES -->
-        <section id="hobbies" class="section alternate">
+        <!-- =================================
+             HOBBIES PAGE
+        ================================= -->
+
+        <section id="hobbies" class="section alternate page-view">
+
             <h2>🎮 Beyond the Code</h2>
 
             <p>
@@ -810,60 +912,90 @@ A little bit of everything, always learning, and always finding my own way.
             <div class="hobby-grid">
 
                 <div class="hobby-card">
-                    <img src="Image/Kdrama.jpg"
-                         alt="Favorite K-dramas">
+
+                    <img
+                        src="Image/Kdrama.jpg"
+                        alt="Favorite K-dramas">
+
                     <h3>📺 Again My Life</h3>
+
                     <p>
                         I enjoy watching Korean dramas and
                         exploring different stories and genres.
                     </p>
+
                 </div>
 
                 <div class="hobby-card">
-                    <img src="Image/Anime.jpg"
-                         alt="86 Eighty Six anime">
+
+                    <img
+                        src="Image/Anime.jpg"
+                        alt="86 Eighty Six anime">
+
                     <h3>⭐ Eighty Six</h3>
+
                     <p>
                         One of my favorite anime is
                         86 -EIGHTY SIX-.
                     </p>
+
                 </div>
 
                 <div class="hobby-card">
-                    <img src="Image/GAME.jpg"
-                         alt="Mobile Legends">
+
+                    <img
+                        src="Image/GAME.jpg"
+                        alt="Mobile Legends">
+
                     <h3>🎮 Mobile Legends</h3>
+
                     <p>
                         I enjoy playing Mobile Legends
                         during my free time.
                     </p>
+
                 </div>
 
                 <div class="hobby-card">
-                    <img src="Image/Manga.jpg"
-                         alt="Manga">
+
+                    <img
+                        src="Image/Manga.jpg"
+                        alt="Manga">
+
                     <h3>📖 Wistoria: Wand and Sword</h3>
+
                     <p>
                         I enjoy reading manga and discovering
                         interesting stories and characters.
                     </p>
+
                 </div>
 
                 <div class="hobby-card">
-                    <img src="Image/manwha.jpg"
-                         alt="Manhwa">
+
+                    <img
+                        src="Image/manwha.jpg"
+                        alt="Manhwa">
+
                     <h3>📚 Solo Leveling</h3>
+
                     <p>
                         I enjoy the art styles, characters,
                         and storylines of manhwa.
                     </p>
+
                 </div>
 
             </div>
+
         </section>
 
-        <!-- MY GITHUB REPOSITORY -->
-        <section id="github" class="section">
+        <!-- =================================
+             GITHUB REPOSITORY PAGE
+        ================================= -->
+
+        <section id="github" class="section page-view">
+
             <h2>💻 My GitHub Repository</h2>
 
             <p>
@@ -873,6 +1005,7 @@ A little bit of everything, always learning, and always finding my own way.
             </p>
 
             <div class="project-card midterm-card">
+
                 <h3>🌿 Yurizz-sudo</h3>
 
                 <p>
@@ -886,11 +1019,17 @@ A little bit of everything, always learning, and always finding my own way.
                     rel="noopener noreferrer">
                     Explore My GitHub Profile →
                 </a>
+
             </div>
+
         </section>
 
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="section contact-section">
+        <!-- =================================
+             CONTACT PAGE
+        ================================= -->
+
+        <section id="contact" class="section contact-section page-view">
+
             <h2>Let's Connect</h2>
 
             <p class="contact-intro">
@@ -901,56 +1040,93 @@ A little bit of everything, always learning, and always finding my own way.
             <div class="contact-container">
 
                 <!-- PHONE -->
+
                 <a href="tel:09916288219" class="contact-card">
+
                     <div class="contact-icon">☎</div>
+
                     <h3>Contact Number</h3>
+
                     <p>09916288219</p>
+
                     <span>Call Me →</span>
+
                 </a>
 
                 <!-- EMAIL -->
-                <a href="mailto:quizonjohnyuri@gmail.com"
-                   class="contact-card">
+
+                <a
+                    href="mailto:quizonjohnyuri@gmail.com"
+                    class="contact-card">
+
                     <div class="contact-icon">✉</div>
+
                     <h3>Email</h3>
+
                     <p>quizonjohnyuri@gmail.com</p>
+
                     <span>Send Email →</span>
+
                 </a>
 
                 <!-- FACEBOOK -->
-                <a href="https://www.facebook.com/johnyuri.quizon.2024"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-card">
+
+                <a
+                    href="https://www.facebook.com/johnyuri.quizon.2024"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-card">
+
                     <div class="contact-icon">f</div>
+
                     <h3>Facebook</h3>
+
                     <p>johnyuri Quizon</p>
+
                     <span>Visit Profile →</span>
+
                 </a>
 
                 <!-- INSTAGRAM -->
-                <a href="https://www.instagram.com/notyet_yrz/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-card">
+
+                <a
+                    href="https://www.instagram.com/notyet_yrz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-card">
+
                     <div class="contact-icon">◎</div>
+
                     <h3>Instagram</h3>
+
                     <p>@notyet_yrz</p>
+
                     <span>Follow Me →</span>
+
                 </a>
 
             </div>
 
             <div class="contact-footer">
+
                 <h3>Thank You for Visiting My Portfolio!</h3>
-                <p>I'm always open to learning, connecting, and growing.</p>
+
+                <p>
+                    I'm always open to learning, connecting, and growing.
+                </p>
+
             </div>
+
         </section>
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- =================================
+         FOOTER
+    ================================= -->
+
     <footer>
+
         <p>
             © <span id="year"></span>
             JOHN YURI B. QUIZON.
@@ -958,52 +1134,53 @@ A little bit of everything, always learning, and always finding my own way.
         </p>
 
         <p>Made with 💚 by Yurizz-sudo</p>
+
     </footer>
 
-    <!-- JAVASCRIPT -->
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
     <script>
-        // MOBILE NAVIGATION
+
+        // SELECT ELEMENTS
+
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
-        const navigationItems = navLinks.querySelectorAll("a");
 
-        menuToggle.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("active");
+        const navigationItems = document.querySelectorAll(
+            ".nav-links a"
+        );
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
-            menuToggle.textContent = isOpen ? "×" : "☰";
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation" : "Open navigation"
-            );
-        });
+        const pageViews = document.querySelectorAll(".page-view");
 
-        // Close mobile menu after selecting a section.
-        navigationItems.forEach(link => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-                menuToggle.setAttribute("aria-label", "Open navigation");
-            });
-        });
 
-        // Highlight the navigation item for the section being viewed.
-        const pageSections = document.querySelectorAll("main section[id]");
+        // =================================
+        // PAGE NAVIGATION FUNCTION
+        // =================================
 
-        function updateActiveNavigation() {
-            let currentSection = "home";
-            const scrollPosition = window.scrollY + 150;
+        function showPage(pageId, updateHistory = true) {
 
-            pageSections.forEach(section => {
-                if (scrollPosition >= section.offsetTop) {
-                    currentSection = section.id;
-                }
+            const selectedPage = document.getElementById(pageId);
+
+            // Check if the selected page exists.
+            if (!selectedPage || !selectedPage.classList.contains("page-view")) {
+                return;
+            }
+
+            // Hide all pages.
+            pageViews.forEach(page => {
+                page.classList.remove("active-page");
             });
 
+            // Show only the selected page.
+            selectedPage.classList.add("active-page");
+
+            // Update active navigation button.
             navigationItems.forEach(link => {
+
                 const isActive =
-                    link.getAttribute("href") === `#${currentSection}`;
+                    link.getAttribute("href") === `#${pageId}`;
 
                 link.classList.toggle("active", isActive);
 
@@ -1012,20 +1189,114 @@ A little bit of everything, always learning, and always finding my own way.
                 } else {
                     link.removeAttribute("aria-current");
                 }
+
             });
+
+            // Close mobile navigation.
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-label", "Open navigation");
+
+            // Update browser URL.
+            if (updateHistory && window.location.hash !== `#${pageId}`) {
+                history.pushState(
+                    { page: pageId },
+                    "",
+                    `#${pageId}`
+                );
+            }
+
+            // Always return to the top when changing pages.
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
         }
 
-        window.addEventListener(
-            "scroll",
-            updateActiveNavigation,
-            { passive: true }
-        );
 
-        window.addEventListener("load", updateActiveNavigation);
+        // =================================
+        // CLICK NAVIGATION LINKS
+        // =================================
 
-        // Automatic copyright year
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                const pageId = this.getAttribute("href").substring(1);
+
+                const targetPage = document.getElementById(pageId);
+
+                // Only intercept links that point to an actual page.
+                if (targetPage && targetPage.classList.contains("page-view")) {
+
+                    event.preventDefault();
+
+                    showPage(pageId);
+
+                }
+
+            });
+
+        });
+
+
+        // =================================
+        // MOBILE MENU
+        // =================================
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.textContent = isOpen ? "×" : "☰";
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
+
+        });
+
+
+        // =================================
+        // BROWSER BACK AND FORWARD BUTTONS
+        // =================================
+
+        window.addEventListener("popstate", () => {
+
+            const pageId = window.location.hash.substring(1) || "home";
+
+            showPage(pageId, false);
+
+        });
+
+
+        // =================================
+        // OPEN PAGE FROM URL HASH
+        // =================================
+
+        window.addEventListener("DOMContentLoaded", () => {
+
+            const initialPage =
+                window.location.hash.substring(1) || "home";
+
+            showPage(initialPage, false);
+
+        });
+
+
+        // =================================
+        // AUTOMATIC COPYRIGHT YEAR
+        // =================================
+
         document.getElementById("year").textContent =
             new Date().getFullYear();
+
     </script>
 
 </body>
