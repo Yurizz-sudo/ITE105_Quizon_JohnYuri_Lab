@@ -235,7 +235,7 @@
             font-size: 16px;
         }
 
-        /* PROFILE PICTURE */
+        /* HOME PROFILE PICTURE */
 
         .hero-photo-wrap {
             display: flex;
@@ -333,6 +333,55 @@
 
         .alternate {
             background: #141d15;
+        }
+
+        /* =================================
+           ABOUT ME WITH ADDITIONAL PICTURE
+        ================================= */
+
+        .about-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+            align-items: center;
+            gap: 55px;
+            margin-top: 25px;
+        }
+
+        .about-text p {
+            max-width: 850px;
+            color: var(--muted);
+            white-space: pre-line;
+            line-height: 1.9;
+        }
+
+        .about-photo-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .about-photo-wrap::before {
+            content: "";
+            position: absolute;
+            width: 90%;
+            aspect-ratio: 1;
+            background: rgba(163, 177, 138, 0.18);
+            filter: blur(30px);
+            border-radius: 50%;
+        }
+
+        .about-photo {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 330px;
+            height: 390px;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 3px solid var(--accent);
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
         }
 
         /* =================================
@@ -666,6 +715,18 @@
             .section {
                 padding: 60px 7%;
             }
+
+            /* ABOUT ME MOBILE LAYOUT */
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-photo {
+                max-width: 260px;
+                height: 320px;
+            }
         }
 
         @media (max-width: 600px) {
@@ -675,6 +736,7 @@
         }
 
         /* ACCESSIBILITY */
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -759,7 +821,7 @@
 
                 </div>
 
-                <!-- PROFILE PICTURE -->
+                <!-- HOME PROFILE PICTURE -->
 
                 <div class="hero-photo-wrap">
 
@@ -782,7 +844,13 @@
 
             <h2>🌟 About Me</h2>
 
-            <p>
+            <div class="about-content">
+
+                <!-- ABOUT ME DESCRIPTION -->
+
+                <div class="about-text">
+
+                    <p>
 Hello! I'm JOHN YURI B. QUIZON, also known as Yurizz-sudo! 👋
 
 I'm an ambivert who enjoys a balance between socializing and spending time alone. I like connecting with people and sharing experiences, but I also appreciate having my own space to think, reflect, and recharge.
@@ -794,7 +862,22 @@ Beyond academics and technology, I love watching K-dramas, playing Mobile Legend
 I believe there's always something new to learn, whether through experiences, challenges, or simply exploring things that interest me.
 
 A little bit of everything, always learning, and always finding my own way.
-            </p>
+                    </p>
+
+                </div>
+
+                <!-- ADDITIONAL ABOUT ME PICTURE -->
+
+                <div class="about-photo-wrap">
+
+                    <img
+                        src="AboutMe.md/Profile(1).png"
+                        alt="John Yuri B. Quizon"
+                        class="about-photo">
+
+                </div>
+
+            </div>
 
         </section>
 
