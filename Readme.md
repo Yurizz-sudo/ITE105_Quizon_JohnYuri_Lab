@@ -77,7 +77,7 @@ I have interests outside programming, and these are some of the things I enjoy d
 
 <div align="center">
 <!-- K-DRAMAS -->
-<img src="./image/Kdrama.jpg" width="300" alt="K-drama">
+<img src="./Image/Kdrama.jpg" width="300" alt="K-drama">
 
 </div>
 
@@ -90,7 +90,7 @@ I enjoy watching Korean dramas, exploring different genres, and getting immersed
 <div align="center">
   
 <!-- ANIME: 86 -EIGHTY SIX- -->
-<img src="./image/Anime.jpg" width="300" alt="86 Eighty Six">
+<img src="./Image/Anime.jpg" width="300" alt="86 Eighty Six">
 </div>
 
 I enjoy anime for its storytelling, characters, and imaginative worlds. One of my favorites is 86 -EIGHTY SIX-.
@@ -102,7 +102,7 @@ I enjoy anime for its storytelling, characters, and imaginative worlds. One of m
 <div align="center">
 
 <!-- MOBILE LEGENDS -->
-<img src="./image/GAME.jpg" width="300" alt="Mobile Legends">
+<img src="./Image/GAME.jpg" width="300" alt="Mobile Legends">
 
 </div>
 
@@ -114,7 +114,7 @@ I enjoy playing Mobile Legends during my free time. It's one of the games I play
 <div align="center">
 
 <!-- MANGA -->
-<img src="./image/Manga.jpg" width="300" alt="Manga">
+<img src="./Image/Manga.jpg" width="300" alt="Manga">
 </div>
 
 I enjoy reading manga and discovering different genres, stories, and interesting characters.
@@ -126,7 +126,7 @@ I enjoy reading manga and discovering different genres, stories, and interesting
 <div align="center">
 
 <!-- MANHWA -->
-<img src="./image/manwha.jpg" width="300" alt="Manhwa">
+<img src="./Image/manwha.jpg" width="300" alt="Manhwa">
 </div>
 
 I also enjoy reading manhwa, especially exploring its unique art styles, characters, and storylines.
