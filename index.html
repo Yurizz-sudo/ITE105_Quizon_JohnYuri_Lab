@@ -270,16 +270,6 @@
         }
 
         /* PROJECTS */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(230px, 1fr)
-            );
-            gap: 20px;
-            margin-top: 30px;
-        }
-
         .project-card {
             background: var(--card);
             padding: 25px;
@@ -289,14 +279,7 @@
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
             border-color: var(--accent);
-        }
-
-        .project-card h3 {
-            color: var(--purple);
-            margin-bottom: 10px;
-            overflow-wrap: anywhere;
         }
 
         .project-card p {
@@ -311,6 +294,66 @@
 
         .project-card a:hover {
             text-decoration: underline;
+        }
+
+        /* MIDTERM TASK DROPDOWN */
+        .midterm-card {
+            max-width: 750px;
+            margin-top: 30px;
+        }
+
+        .midterm-card details summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            list-style: none;
+            color: var(--purple);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .midterm-card details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .midterm-card details summary::after {
+            content: "+";
+            font-size: 28px;
+            color: var(--accent-light);
+        }
+
+        .midterm-card details[open] summary::after {
+            content: "−";
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .activity-item {
+            background: var(--secondary);
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .activity-item:hover {
+            border-color: var(--purple);
+            transform: translateX(5px);
+        }
+
+        .activity-item h3 {
+            color: var(--accent-light);
+            margin-bottom: 5px;
+        }
+
+        .activity-item p {
+            color: var(--muted);
+            margin-bottom: 10px;
         }
 
         /* EDUCATION */
@@ -522,7 +565,7 @@
                     </div>
                 </div>
 
-                <!-- YOUR PROFILE PICTURE -->
+                <!-- PROFILE PICTURE -->
                 <div class="hero-photo-wrap">
                     <img
                         src="AboutMe.md/Profile.png"
@@ -570,12 +613,58 @@ A little bit of everything, always learning, and always finding my own way.
             <h2>💻 My GitHub Projects</h2>
 
             <p>
-                Here are some of my public GitHub repositories.
-                Projects are automatically retrieved from GitHub.
+                Here are my programming activities and laboratory tasks.
             </p>
 
-            <div class="projects-grid" id="projectsGrid">
-                <p>Loading GitHub projects...</p>
+            <div class="project-card midterm-card">
+
+                <details>
+                    <summary>📁 My Midterm Task</summary>
+
+                    <div class="activity-list">
+
+                        <!-- ACTIVITY 1 -->
+                        <div class="activity-item">
+                            <h3>Activity 1</h3>
+                            <p>Three-Dimensional Array</p>
+
+                            <a
+                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View Activity →
+                            </a>
+                        </div>
+
+                        <!-- ACTIVITY 2 -->
+                        <div class="activity-item">
+                            <h3>Activity 2</h3>
+                            <p>Two-Dimensional Array</p>
+
+                            <a
+                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View Activity →
+                            </a>
+                        </div>
+
+                        <!-- ACTIVITY 3 -->
+                        <div class="activity-item">
+                            <h3>Activity 3</h3>
+                            <p>Methods - Grade Computation</p>
+
+                            <a
+                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View Activity →
+                            </a>
+                        </div>
+
+                    </div>
+                </details>
+
             </div>
         </section>
 
@@ -622,7 +711,7 @@ A little bit of everything, always learning, and always finding my own way.
 
                 <div class="hobby-card">
                     <img src="Image/Manga.jpg"
-                         alt="Wistoria manga">
+                         alt="Manga">
                     <h3>📖 Favorite Manga</h3>
                     <p>
                         I enjoy reading manga and discovering
@@ -632,7 +721,7 @@ A little bit of everything, always learning, and always finding my own way.
 
                 <div class="hobby-card">
                     <img src="Image/manwha.jpg"
-                         alt="Solo Leveling manhwa">
+                         alt="Manhwa">
                     <h3>📚 Favorite Manhwa</h3>
                     <p>
                         I enjoy the art styles, characters,
@@ -680,21 +769,25 @@ A little bit of everything, always learning, and always finding my own way.
             </p>
 
             <div class="contact-links">
-                <a href="https://github.com/Yurizz-sudo"
-                   target="_blank"
-                   rel="noopener noreferrer">
+
+                <a
+                    href="https://github.com/Yurizz-sudo"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     GitHub
                 </a>
 
-                <a href="https://www.linkedin.com/in/YOUR_USERNAME"
-                   target="_blank"
-                   rel="noopener noreferrer">
+                <a
+                    href="https://www.linkedin.com/in/YOUR_USERNAME"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     LinkedIn
                 </a>
 
                 <a href="mailto:YOUR_EMAIL@example.com">
                     Email Me
                 </a>
+
             </div>
         </section>
 
@@ -713,8 +806,6 @@ A little bit of everything, always learning, and always finding my own way.
 
     <!-- JAVASCRIPT -->
     <script>
-        // GitHub username
-        const username = "Yurizz-sudo";
 
         // Mobile navigation
         const menuToggle =
@@ -724,6 +815,7 @@ A little bit of everything, always learning, and always finding my own way.
             document.getElementById("navLinks");
 
         menuToggle.addEventListener("click", () => {
+
             const isOpen =
                 navLinks.classList.toggle("active");
 
@@ -731,107 +823,29 @@ A little bit of everything, always learning, and always finding my own way.
                 "aria-expanded",
                 isOpen
             );
+
         });
 
         // Close navigation after clicking a link
         navLinks.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", () => {
+
                 navLinks.classList.remove("active");
 
                 menuToggle.setAttribute(
                     "aria-expanded",
                     "false"
                 );
+
             });
+
         });
 
         // Automatic copyright year
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-        // Fetch GitHub repositories
-        async function loadProjects() {
-            const container =
-                document.getElementById("projectsGrid");
-
-            try {
-                const response = await fetch(
-                    `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=100`
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Unable to retrieve repositories."
-                    );
-                }
-
-                const repositories = await response.json();
-
-                const projects = repositories
-                    .filter(repo => !repo.fork)
-                    .slice(0, 6);
-
-                container.innerHTML = "";
-
-                if (projects.length === 0) {
-                    container.textContent =
-                        "No public projects available yet.";
-                    return;
-                }
-
-                projects.forEach(repo => {
-                    const card =
-                        document.createElement("div");
-
-                    card.className = "project-card";
-
-                    const title =
-                        document.createElement("h3");
-
-                    title.textContent = repo.name;
-
-                    const description =
-                        document.createElement("p");
-
-                    description.textContent =
-                        repo.description ||
-                        "No description provided.";
-
-                    const language =
-                        document.createElement("p");
-
-                    language.textContent =
-                        "Language: " +
-                        (repo.language || "Not specified");
-
-                    const link =
-                        document.createElement("a");
-
-                    link.href = repo.html_url;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = "View Repository →";
-
-                    card.append(
-                        title,
-                        description,
-                        language,
-                        link
-                    );
-
-                    container.appendChild(card);
-                });
-
-            } catch (error) {
-                container.textContent =
-                    "Unable to load GitHub projects. Please try again later.";
-
-                console.error(error);
-            }
-        }
-
-        // Run GitHub project loader
-        loadProjects();
     </script>
 
 </body>
