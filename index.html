@@ -16,15 +16,15 @@
         }
 
         :root {
-            --background: #0f172a;
-            --secondary: #111c33;
-            --card: #1e293b;
-            --accent: #818cf8;
-            --accent-light: #38bdf8;
-            --purple: #a78bfa;
-            --text: #f8fafc;
-            --muted: #cbd5e1;
-            --border: #334155;
+            --background: #101510;
+            --secondary: #151d16;
+            --card: #1b241c;
+            --accent: #a3b18a;
+            --accent-light: #c5d1b5;
+            --purple: #a3b18a;
+            --text: #e5ede7;
+            --muted: #b8c2b5;
+            --border: #344235;
         }
 
         body {
@@ -79,7 +79,7 @@
         .menu-toggle {
             display: none;
             background: none;
-            color: white;
+            color: var(--text);
             border: none;
             font-size: 27px;
             cursor: pointer;
@@ -96,14 +96,14 @@
             background:
                 radial-gradient(
                     circle at 80% 45%,
-                    rgba(129, 140, 248, 0.20),
+                    rgba(163, 177, 138, 0.18),
                     transparent 30%
                 ),
                 linear-gradient(
                     135deg,
-                    #0f172a 0%,
-                    #211d4b 55%,
-                    #102b45 100%
+                    #101510 0%,
+                    #182219 55%,
+                    #101a13 100%
                 );
         }
 
@@ -163,7 +163,7 @@
             width: min(340px, 90%);
             aspect-ratio: 1;
             border-radius: 50%;
-            background: rgba(167, 139, 250, 0.16);
+            background: rgba(163, 177, 138, 0.18);
             filter: blur(28px);
         }
 
@@ -175,17 +175,17 @@
             object-fit: cover;
             object-position: center;
             border-radius: 28px;
-            border: 3px solid rgba(167, 139, 250, 0.85);
+            border: 3px solid rgba(163, 177, 138, 0.85);
             box-shadow:
                 0 18px 55px rgba(0, 0, 0, 0.38),
-                0 0 28px rgba(129, 140, 248, 0.20);
+                0 0 28px rgba(163, 177, 138, 0.18);
         }
 
         .hero-photo-wrap::after {
             content: "";
             position: absolute;
             inset: 12px -12px -12px 12px;
-            border: 1px solid rgba(56, 189, 248, 0.55);
+            border: 1px solid rgba(197, 209, 181, 0.55);
             border-radius: 28px;
             z-index: 0;
             pointer-events: none;
@@ -208,7 +208,7 @@
 
         .primary {
             background: var(--accent);
-            color: #0f172a;
+            color: #101510;
         }
 
         .secondary {
@@ -239,7 +239,7 @@
         }
 
         .alternate {
-            background: #17243b;
+            background: #141d15;
         }
 
         /* SKILLS */
@@ -445,8 +445,8 @@
         footer {
             text-align: center;
             padding: 25px;
-            background: #080f1e;
-            color: #94a3b8;
+            background: #080d09;
+            color: #9aa69a;
         }
 
         /* MOBILE RESPONSIVENESS */
@@ -801,7 +801,7 @@ A little bit of everything, always learning, and always finding my own way.
             All rights reserved.
         </p>
 
-        <p>Made with 💜 by Yurizz-sudo</p>
+        <p>Made with 💚 by Yurizz-sudo</p>
     </footer>
 
     <!-- JAVASCRIPT -->
