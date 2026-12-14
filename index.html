@@ -56,7 +56,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 24px;
-            padding: 16px 7%;
+            padding: 18px 7%;
             background: rgba(21, 29, 22, 0.97);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(12px);
@@ -77,54 +77,64 @@
             justify-content: flex-end;
             flex-wrap: wrap;
             list-style: none;
-            gap: 12px 20px;
+            gap: 9px;
             margin: 0;
             padding: 0;
         }
 
         .nav-links a {
-            position: relative;
-            display: inline-block;
-            padding: 7px 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 15px;
             color: var(--muted);
-            font-size: 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 30px;
+            font-size: 13px;
             font-weight: 600;
             text-decoration: none;
-            transition: color 0.3s ease;
+            white-space: nowrap;
+            transition: all 0.3s ease;
         }
 
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
+        .nav-links a:hover {
             color: var(--accent-light);
+            background: rgba(163, 177, 138, 0.12);
+            border-color: var(--border);
+            transform: translateY(-2px);
         }
 
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
+        .nav-links a.active {
+            color: #101510;
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(163, 177, 138, 0.18);
+        }
+
+        .nav-links a.active:hover {
+            color: #101510;
+            background: var(--accent-light);
         }
 
         .menu-toggle {
             display: none;
             align-items: center;
             justify-content: center;
-            background: none;
+            width: 43px;
+            height: 43px;
+            background: var(--card);
             color: var(--accent-light);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 25px;
+            border-radius: 12px;
+            font-size: 24px;
             cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: var(--accent);
+            color: #101510;
         }
 
         /* HOME / HERO */
@@ -541,7 +551,7 @@
         }
 
         /* RESPONSIVE NAVIGATION */
-        @media (max-width: 900px) {
+        @media (max-width: 1000px) {
             .navbar {
                 padding: 14px 6%;
             }
@@ -553,16 +563,18 @@
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
+                top: calc(100% + 8px);
+                left: 6%;
+                right: 6%;
+                width: auto;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 4px;
-                padding: 14px 6% 20px;
+                gap: 7px;
+                padding: 15px;
                 background: #151d16;
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
             }
 
             .nav-links.active {
@@ -570,12 +582,11 @@
             }
 
             .nav-links a {
-                display: block;
-                padding: 10px 4px;
-            }
-
-            .nav-links a::after {
-                bottom: 3px;
+                display: flex;
+                justify-content: flex-start;
+                width: 100%;
+                padding: 12px 15px;
+                border-radius: 10px;
             }
         }
 
@@ -635,20 +646,20 @@
             <button
                 class="menu-toggle"
                 id="menuToggle"
-                aria-label="Toggle navigation"
+                aria-label="Open navigation"
                 aria-expanded="false"
                 aria-controls="navLinks">
                 ☰
             </button>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#hobbies">Hobbies</a></li>
-                <li><a href="#github">My GitHub Repository</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" class="active">⌂ Home</a></li>
+                <li><a href="#about">♙ About</a></li>
+                <li><a href="#skills">⚙ Skills</a></li>
+                <li><a href="#projects">▣ Projects</a></li>
+                <li><a href="#hobbies">♡ Hobbies</a></li>
+                <li><a href="#github">⌘ Repository</a></li>
+                <li><a href="#contact">✉ Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -967,7 +978,7 @@ A little bit of everything, always learning, and always finding my own way.
             );
         });
 
-        // Close the mobile menu after selecting a section.
+        // Close mobile menu after selecting a section.
         navigationItems.forEach(link => {
             link.addEventListener("click", () => {
                 navLinks.classList.remove("active");
