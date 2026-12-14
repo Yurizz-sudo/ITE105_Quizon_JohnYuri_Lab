@@ -12,6 +12,9 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
@@ -36,10 +39,6 @@
 
         a {
             transition: 0.3s ease;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         /* =================================
@@ -69,7 +68,6 @@
             color: var(--accent-light);
             font-size: 23px;
             font-weight: bold;
-            letter-spacing: 0.5px;
             text-decoration: none;
         }
 
@@ -80,8 +78,6 @@
             flex-wrap: wrap;
             list-style: none;
             gap: 9px;
-            margin: 0;
-            padding: 0;
         }
 
         .nav-links a {
@@ -114,11 +110,6 @@
             box-shadow: 0 4px 14px rgba(163, 177, 138, 0.18);
         }
 
-        .nav-links a.active:hover {
-            color: #101510;
-            background: var(--accent-light);
-        }
-
         .menu-toggle {
             display: none;
             align-items: center;
@@ -131,12 +122,6 @@
             border-radius: 12px;
             font-size: 24px;
             cursor: pointer;
-            transition: 0.3s ease;
-        }
-
-        .menu-toggle:hover {
-            background: var(--accent);
-            color: #101510;
         }
 
         /* =================================
@@ -149,7 +134,7 @@
 
         .page-view.active-page {
             display: block;
-            animation: pageFade 0.55s ease both;
+            animation: pageFade 0.5s ease both;
         }
 
         .hero.page-view.active-page {
@@ -161,7 +146,6 @@
                 opacity: 0;
                 transform: translateY(15px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -198,9 +182,7 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns:
-                minmax(0, 1.25fr)
-                minmax(260px, 0.75fr);
+            grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
             align-items: center;
             gap: clamp(35px, 7vw, 90px);
         }
@@ -235,8 +217,6 @@
             font-size: 16px;
         }
 
-        /* HOME PROFILE PICTURE */
-
         .hero-photo-wrap {
             display: flex;
             justify-content: center;
@@ -263,9 +243,7 @@
             object-position: center;
             border-radius: 28px;
             border: 3px solid rgba(163, 177, 138, 0.85);
-            box-shadow:
-                0 18px 55px rgba(0, 0, 0, 0.38),
-                0 0 28px rgba(163, 177, 138, 0.18);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.38);
         }
 
         .hero-photo-wrap::after {
@@ -277,8 +255,6 @@
             z-index: 0;
             pointer-events: none;
         }
-
-        /* BUTTONS */
 
         .hero-buttons {
             margin-top: 30px;
@@ -336,7 +312,7 @@
         }
 
         /* =================================
-           ABOUT ME WITH ADDITIONAL PICTURE
+           ABOUT ME
         ================================= */
 
         .about-content {
@@ -384,123 +360,110 @@
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
         }
 
-      
-/* =================================
-   SKILLS
-================================= */
+        /* =================================
+           SKILLS
+        ================================= */
 
-.skills-intro {
-    max-width: 750px;
-    color: var(--muted);
-    margin-bottom: 35px;
-}
+        .skills-intro {
+            max-width: 750px;
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    margin-top: 30px;
-}
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
 
-.skill-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 28px;
-    background: linear-gradient(145deg, #1b241c, #151d16);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    transition: all 0.35s ease;
-}
+        .skill-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 28px;
+            background: linear-gradient(145deg, #1b241c, #151d16);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.35s ease;
+        }
 
-.skill-card::before {
-    content: "";
-    position: absolute;
-    top: -45px;
-    right: -45px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: rgba(163, 177, 138, 0.08);
-    transition: 0.35s ease;
-}
+        .skill-card::before {
+            content: "";
+            position: absolute;
+            top: -45px;
+            right: -45px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(163, 177, 138, 0.08);
+            transition: 0.35s ease;
+        }
 
-.skill-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-}
+        .skill-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
 
-.skill-card:hover::before {
-    transform: scale(1.5);
-}
+        .skill-card:hover::before {
+            transform: scale(1.5);
+        }
 
-.skill-icon {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 58px;
-    color: var(--accent-light);
-    background: rgba(163, 177, 138, 0.12);
-    border: 1px solid rgba(163, 177, 138, 0.25);
-    border-radius: 14px;
-    font-size: 27px;
-}
+        .skill-icon {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            color: var(--accent-light);
+            background: rgba(163, 177, 138, 0.12);
+            border: 1px solid rgba(163, 177, 138, 0.25);
+            border-radius: 14px;
+            font-size: 27px;
+        }
 
-.skill-info {
-    position: relative;
-    z-index: 1;
-}
+        .skill-info {
+            position: relative;
+            z-index: 1;
+        }
 
-.skill-info h3 {
-    color: var(--accent-light);
-    font-size: 19px;
-    margin-bottom: 7px;
-}
+        .skill-info h3 {
+            color: var(--accent-light);
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
 
-.skill-info p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
+        .skill-info p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
 
-.skill-category {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 5px 11px;
-    color: var(--accent-light);
-    background: rgba(163, 177, 138, 0.10);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-}
+        .skill-category {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 11px;
+            color: var(--accent-light);
+            background: rgba(163, 177, 138, 0.10);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
 
-.skills-note {
-    margin-top: 30px;
-    padding: 20px 24px;
-    background: rgba(163, 177, 138, 0.07);
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-@media (max-width: 768px) {
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-card {
-        padding: 22px;
-    }
-}
-
+        .skills-note {
+            margin-top: 30px;
+            padding: 20px 24px;
+            background: rgba(163, 177, 138, 0.07);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
 
         /* =================================
            PROJECTS
@@ -531,8 +494,6 @@
         .project-card a:hover {
             text-decoration: underline;
         }
-
-        /* MIDTERM TASK DROPDOWN */
 
         .midterm-card {
             max-width: 750px;
@@ -594,46 +555,204 @@
         }
 
         /* =================================
-           HOBBIES
+           HOBBIES GALLERY
         ================================= */
 
         .hobby-grid {
             display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(220px, 1fr)
-            );
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
             margin-top: 30px;
         }
 
         .hobby-card {
+            display: block;
+            width: 100%;
+            padding: 0;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text);
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
-            transition: 0.3s;
+            cursor: pointer;
+            transition: 0.35s ease;
         }
 
         .hobby-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--purple);
+            transform: translateY(-7px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .hobby-card:focus-visible {
+            outline: 3px solid var(--accent-light);
+            outline-offset: 4px;
         }
 
         .hobby-card img {
+            display: block;
             width: 100%;
-            height: 220px;
+            height: 230px;
             object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .hobby-card:hover img {
+            transform: scale(1.04);
         }
 
         .hobby-card h3 {
-            color: var(--purple);
+            color: var(--accent-light);
             padding: 15px 15px 5px;
+            font-size: 18px;
         }
 
         .hobby-card p {
             padding: 0 15px 20px;
             color: var(--muted);
+            font-size: 14px;
+        }
+
+        .hobby-gallery {
+            animation: pageFade 0.4s ease;
+        }
+
+        /* =================================
+           HOBBY DETAIL PAGE
+        ================================= */
+
+        .hobby-detail {
+            display: none;
+        }
+
+        .hobby-detail.active {
+            display: block;
+            animation: hobbyFade 0.45s ease both;
+        }
+
+        @keyframes hobbyFade {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hobby-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--accent-light);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 11px 18px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .hobby-back:hover {
+            background: var(--accent);
+            color: var(--background);
+            transform: translateX(-4px);
+        }
+
+        .hobby-detail-content {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.5fr);
+            gap: 35px;
+            align-items: start;
+            background: linear-gradient(145deg, #1b241c, #151d16);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .hobby-detail-poster {
+            display: block;
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hobby-detail-info h2 {
+            color: var(--accent-light);
+            font-size: clamp(25px, 4vw, 38px);
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        .hobby-detail-info h3 {
+            color: var(--accent-light);
+            margin-top: 25px;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .hobby-detail-info p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .hobby-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 15px 0;
+        }
+
+        .hobby-tag {
+            background: rgba(163, 177, 138, 0.10);
+            color: var(--accent-light);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 6px 13px;
+            font-size: 12px;
+        }
+
+        .hobby-rating {
+            display: inline-block;
+            color: #f5c542;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 15px 0 5px;
+        }
+
+        .hobby-rating small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .hobby-imdb-link {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 9px 15px;
+            color: var(--background);
+            background: var(--accent);
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hobby-imdb-link:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
         }
 
         /* =================================
@@ -746,7 +865,6 @@
                 top: calc(100% + 8px);
                 left: 6%;
                 right: 6%;
-                width: auto;
                 flex-direction: column;
                 align-items: stretch;
                 gap: 7px;
@@ -771,6 +889,14 @@
         }
 
         @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-card {
+                padding: 22px;
+            }
+
             .hero {
                 min-height: auto;
                 padding: 65px 7%;
@@ -804,8 +930,6 @@
                 padding: 60px 7%;
             }
 
-            /* ABOUT ME MOBILE LAYOUT */
-
             .about-content {
                 grid-template-columns: 1fr;
                 gap: 35px;
@@ -815,6 +939,17 @@
                 max-width: 260px;
                 height: 320px;
             }
+
+            .hobby-detail-content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .hobby-detail-poster {
+                width: min(100%, 300px);
+                max-height: 420px;
+                margin: 0 auto;
+            }
         }
 
         @media (max-width: 600px) {
@@ -822,8 +957,6 @@
                 grid-template-columns: 1fr;
             }
         }
-
-        /* ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
             *,
@@ -909,8 +1042,6 @@
 
                 </div>
 
-                <!-- HOME PROFILE PICTURE -->
-
                 <div class="hero-photo-wrap">
 
                     <img
@@ -934,8 +1065,6 @@
 
             <div class="about-content">
 
-                <!-- ABOUT ME DESCRIPTION -->
-
                 <div class="about-text">
 
                     <p>
@@ -954,8 +1083,6 @@ A little bit of everything, always learning, and always finding my own way.
 
                 </div>
 
-                <!-- ADDITIONAL ABOUT ME PICTURE -->
-
                 <div class="about-photo-wrap">
 
                     <img
@@ -969,109 +1096,79 @@ A little bit of everything, always learning, and always finding my own way.
 
         </section>
 
-       
-<!-- =================================
-     SKILLS PAGE
-================================= -->
+        <!-- =================================
+             SKILLS PAGE
+        ================================= -->
 
-<section id="skills" class="section alternate page-view">
+        <section id="skills" class="section alternate page-view">
 
-    <h2>🛠️ My Skills & Technologies</h2>
+            <h2>🛠️ My Skills & Technologies</h2>
 
-    <p class="skills-intro">
-        These are the programming languages and development tools
-        that I use and continue to explore as I grow as a student developer.
-    </p>
+            <p class="skills-intro">
+                These are the programming languages and development tools
+                that I use and continue to explore as I grow as a student developer.
+            </p>
 
-    <div class="skills-grid">
+            <div class="skills-grid">
 
-        <!-- HTML -->
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-info">
+                        <h3>HTML</h3>
+                        <p>
+                            Used to create and structure the content
+                            and layout of web pages.
+                        </p>
+                        <span class="skill-category">WEB DEVELOPMENT</span>
+                    </div>
+                </div>
 
-        <div class="skill-card">
+                <div class="skill-card">
+                    <div class="skill-icon">☕</div>
+                    <div class="skill-info">
+                        <h3>Java</h3>
+                        <p>
+                            A programming language I use to practice
+                            coding fundamentals and problem-solving.
+                        </p>
+                        <span class="skill-category">PROGRAMMING</span>
+                    </div>
+                </div>
 
-            <div class="skill-icon">🌐</div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐙</div>
+                    <div class="skill-info">
+                        <h3>GitHub</h3>
+                        <p>
+                            Used to store, organize, and manage my
+                            programming projects and repositories.
+                        </p>
+                        <span class="skill-category">VERSION CONTROL</span>
+                    </div>
+                </div>
 
-            <div class="skill-info">
-                <h3>HTML</h3>
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <div class="skill-info">
+                        <h3>Visual Studio Code</h3>
+                        <p>
+                            My code editor for writing, editing,
+                            and organizing programming files.
+                        </p>
+                        <span class="skill-category">DEVELOPMENT TOOL</span>
+                    </div>
+                </div>
 
-                <p>
-                    Used to create and structure the content
-                    and layout of web pages.
-                </p>
-
-                <span class="skill-category">WEB DEVELOPMENT</span>
             </div>
 
-        </div>
-
-        <!-- JAVA -->
-
-        <div class="skill-card">
-
-            <div class="skill-icon">☕</div>
-
-            <div class="skill-info">
-                <h3>Java</h3>
-
-                <p>
-                    A programming language I use to practice
-                    coding fundamentals and problem-solving.
-                </p>
-
-                <span class="skill-category">PROGRAMMING</span>
+            <div class="skills-note">
+                🌱 <strong>Always Learning:</strong>
+                I believe that developing skills takes time, practice,
+                and continuous learning. I'm always open to exploring
+                new technologies and improving my abilities.
             </div>
 
-        </div>
-
-        <!-- GITHUB -->
-
-        <div class="skill-card">
-
-            <div class="skill-icon">🐙</div>
-
-            <div class="skill-info">
-                <h3>GitHub</h3>
-
-                <p>
-                    Used to store, organize, and manage my
-                    programming projects and repositories.
-                </p>
-
-                <span class="skill-category">VERSION CONTROL</span>
-            </div>
-
-        </div>
-
-        <!-- VS CODE -->
-
-        <div class="skill-card">
-
-            <div class="skill-icon">💻</div>
-
-            <div class="skill-info">
-                <h3>Visual Studio Code</h3>
-
-                <p>
-                    My code editor for writing, editing,
-                    and organizing programming files.
-                </p>
-
-                <span class="skill-category">DEVELOPMENT TOOL</span>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="skills-note">
-        🌱 <strong>Always Learning:</strong>
-        I believe that developing skills takes time, practice,
-        and continuous learning. I'm always open to exploring
-        new technologies and improving my abilities.
-    </div>
-
-</section>
-
+        </section>
 
         <!-- =================================
              PROJECTS PAGE
@@ -1093,55 +1190,37 @@ A little bit of everything, always learning, and always finding my own way.
 
                     <div class="activity-list">
 
-                        <!-- ACTIVITY 1 -->
-
                         <div class="activity-item">
-
                             <h3>Activity 1</h3>
-
                             <p>Three-Dimensional Array</p>
-
                             <a
                                 href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
-
                         </div>
 
-                        <!-- ACTIVITY 2 -->
-
                         <div class="activity-item">
-
                             <h3>Activity 2</h3>
-
                             <p>Two-Dimensional Array</p>
-
                             <a
                                 href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
-
                         </div>
 
-                        <!-- ACTIVITY 3 -->
-
                         <div class="activity-item">
-
                             <h3>Activity 3</h3>
-
                             <p>Methods - Grade Computation</p>
-
                             <a
                                 href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 View Activity →
                             </a>
-
                         </div>
 
                     </div>
@@ -1158,87 +1237,117 @@ A little bit of everything, always learning, and always finding my own way.
 
         <section id="hobbies" class="section alternate page-view">
 
-            <h2>🎮 Beyond the Code</h2>
+            <!-- HOBBY GALLERY -->
 
-            <p>
-                I have interests outside programming.
-                Here are some things I enjoy during my free time.
-            </p>
+            <div id="hobby-gallery" class="hobby-gallery">
 
-            <div class="hobby-grid">
+                <h2>🎮 Beyond the Code</h2>
 
-                <div class="hobby-card">
+                <p>
+                    I have interests outside programming.
+                    Here are some things I enjoy during my free time.
+                    Click any card to discover more!
+                </p>
 
-                    <img
-                        src="Image/Kdrama.jpg"
-                        alt="Favorite K-dramas">
+                <div class="hobby-grid">
 
-                    <h3>📺 Again My Life</h3>
+                    <button class="hobby-card" type="button" data-hobby="again">
+                        <img src="Image/Kdrama.jpg" alt="Again My Life">
+                        <h3>📺 Again My Life</h3>
+                        <p>
+                            A Korean drama about justice, second chances,
+                            and revenge.
+                        </p>
+                    </button>
 
-                    <p>
-                        I enjoy watching Korean dramas and
-                        exploring different stories and genres.
-                    </p>
+                    <button class="hobby-card" type="button" data-hobby="eighty-six">
+                        <img src="Image/Anime.jpg" alt="86 Eighty Six">
+                        <h3>⭐ Eighty Six</h3>
+                        <p>
+                            One of my favorite anime series.
+                        </p>
+                    </button>
 
-                </div>
+                    <button class="hobby-card" type="button" data-hobby="mlbb">
+                        <img src="Image/GAME.jpg" alt="Mobile Legends">
+                        <h3>🎮 Mobile Legends</h3>
+                        <p>
+                            A game I enjoy playing during my free time.
+                        </p>
+                    </button>
 
-                <div class="hobby-card">
+                    <button class="hobby-card" type="button" data-hobby="wistoria">
+                        <img src="Image/Manga.jpg" alt="Wistoria Wand and Sword">
+                        <h3>📖 Wistoria: Wand and Sword</h3>
+                        <p>
+                            A fantasy story filled with magic and adventure.
+                        </p>
+                    </button>
 
-                    <img
-                        src="Image/Anime.jpg"
-                        alt="86 Eighty Six anime">
-
-                    <h3>⭐ Eighty Six</h3>
-
-                    <p>
-                        One of my favorite anime is
-                        86 -EIGHTY SIX-.
-                    </p>
-
-                </div>
-
-                <div class="hobby-card">
-
-                    <img
-                        src="Image/GAME.jpg"
-                        alt="Mobile Legends">
-
-                    <h3>🎮 Mobile Legends</h3>
-
-                    <p>
-                        I enjoy playing Mobile Legends
-                        during my free time.
-                    </p>
-
-                </div>
-
-                <div class="hobby-card">
-
-                    <img
-                        src="Image/Manga.jpg"
-                        alt="Manga">
-
-                    <h3>📖 Wistoria: Wand and Sword</h3>
-
-                    <p>
-                        I enjoy reading manga and discovering
-                        interesting stories and characters.
-                    </p>
+                    <button class="hobby-card" type="button" data-hobby="solo-leveling">
+                        <img src="Image/manwha.jpg" alt="Solo Leveling">
+                        <h3>📚 Solo Leveling</h3>
+                        <p>
+                            A favorite manhwa with an exciting fantasy world.
+                        </p>
+                    </button>
 
                 </div>
 
-                <div class="hobby-card">
+            </div>
+
+            <!-- INDIVIDUAL HOBBY DETAIL PAGE -->
+
+            <div id="hobby-detail" class="hobby-detail">
+
+                <button
+                    class="hobby-back"
+                    id="backToHobbies"
+                    type="button">
+                    ← Back to Hobbies
+                </button>
+
+                <div class="hobby-detail-content">
 
                     <img
-                        src="Image/manwha.jpg"
-                        alt="Manhwa">
+                        id="detail-poster"
+                        class="hobby-detail-poster"
+                        src=""
+                        alt="">
 
-                    <h3>📚 Solo Leveling</h3>
+                    <div class="hobby-detail-info">
 
-                    <p>
-                        I enjoy the art styles, characters,
-                        and storylines of manhwa.
-                    </p>
+                        <h2 id="detail-title"></h2>
+
+                        <div
+                            class="hobby-meta"
+                            id="detail-meta">
+                        </div>
+
+                        <div
+                            class="hobby-rating"
+                            id="detail-rating">
+                        </div>
+
+                        <h3>About</h3>
+
+                        <p id="detail-description"></p>
+
+                        <h3>Why I Like It</h3>
+
+                        <p id="detail-personal"></p>
+
+                        <a
+                            id="detail-link"
+                            class="hobby-imdb-link"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden>
+                            View on IMDb →
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -1295,70 +1404,42 @@ A little bit of everything, always learning, and always finding my own way.
 
             <div class="contact-container">
 
-                <!-- PHONE -->
-
                 <a href="tel:09916288219" class="contact-card">
-
                     <div class="contact-icon">☎</div>
-
                     <h3>Contact Number</h3>
-
                     <p>09916288219</p>
-
                     <span>Call Me →</span>
-
                 </a>
-
-                <!-- EMAIL -->
 
                 <a
                     href="mailto:quizonjohnyuri@gmail.com"
                     class="contact-card">
-
                     <div class="contact-icon">✉</div>
-
                     <h3>Email</h3>
-
                     <p>quizonjohnyuri@gmail.com</p>
-
                     <span>Send Email →</span>
-
                 </a>
-
-                <!-- FACEBOOK -->
 
                 <a
                     href="https://www.facebook.com/johnyuri.quizon.2024"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-card">
-
                     <div class="contact-icon">f</div>
-
                     <h3>Facebook</h3>
-
                     <p>johnyuri Quizon</p>
-
                     <span>Visit Profile →</span>
-
                 </a>
-
-                <!-- INSTAGRAM -->
 
                 <a
                     href="https://www.instagram.com/notyet_yrz/"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-card">
-
                     <div class="contact-icon">◎</div>
-
                     <h3>Instagram</h3>
-
                     <p>@notyet_yrz</p>
-
                     <span>Follow Me →</span>
-
                 </a>
 
             </div>
@@ -1399,7 +1480,9 @@ A little bit of everything, always learning, and always finding my own way.
 
     <script>
 
+        // =================================
         // SELECT ELEMENTS
+        // =================================
 
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
@@ -1410,6 +1493,96 @@ A little bit of everything, always learning, and always finding my own way.
 
         const pageViews = document.querySelectorAll(".page-view");
 
+        const hobbyGallery = document.getElementById("hobby-gallery");
+        const hobbyDetail = document.getElementById("hobby-detail");
+
+        const hobbyCards = document.querySelectorAll(".hobby-card");
+        const backToHobbies = document.getElementById("backToHobbies");
+
+
+        // =================================
+        // HOBBY INFORMATION
+        // =================================
+
+        const hobbyData = {
+
+            "again": {
+                title: "Again My Life",
+                image: "Image/Kdrama.jpg",
+                category: "Korean Drama",
+                year: "2022",
+                genre: "Action • Crime • Drama • Fantasy",
+                rating: "7.7/10",
+                ratingSource: "IMDb reference rating",
+                description:
+                    "A prosecutor investigating a powerful corrupt politician is given another chance at life. With a second opportunity, he prepares to uncover corruption and bring his enemy to justice.",
+                personal:
+                    "I enjoy this drama because of its interesting storyline, clever plot, and the way it combines action, mystery, and justice.",
+                link: "https://www.imdb.com/title/tt15580450/"
+            },
+
+            "eighty-six": {
+                title: "86 -EIGHTY SIX-",
+                image: "Image/Anime.jpg",
+                category: "Anime",
+                year: "2021–2022",
+                genre: "Sci-Fi • Drama • Action",
+                rating: "8.3/10",
+                ratingSource: "IMDb reference rating",
+                description:
+                    "In a world divided by conflict, a group of young soldiers known as the Eighty-Six fight on the battlefield while facing discrimination and difficult realities.",
+                personal:
+                    "This is one of my favorite anime because of its emotional storytelling, memorable characters, and meaningful themes.",
+                link: "https://www.imdb.com/title/tt13718450/"
+            },
+
+            "mlbb": {
+                title: "Mobile Legends: Bang Bang",
+                image: "Image/GAME.jpg",
+                category: "Mobile Game",
+                year: "2016",
+                genre: "MOBA • Strategy • Multiplayer",
+                rating: "Not rated yet",
+                ratingSource: "Personal rating",
+                description:
+                    "Mobile Legends: Bang Bang is a multiplayer online battle arena game where players work together in teams and use different heroes with unique abilities.",
+                personal:
+                    "I enjoy playing Mobile Legends during my free time. It is a fun way to experience teamwork, strategy, and friendly competition.",
+                link: ""
+            },
+
+            "wistoria": {
+                title: "Wistoria: Wand and Sword",
+                image: "Image/Manga.jpg",
+                category: "Manga / Anime Adaptation",
+                year: "2024",
+                genre: "Fantasy • Action • Adventure",
+                rating: "7.7/10",
+                ratingSource: "IMDb TV adaptation reference rating",
+                description:
+                    "Will Serfort attends a magic academy despite being unable to use magic. Instead, he relies on his sword skills as he works toward a promise that matters deeply to him.",
+                personal:
+                    "I enjoy fantasy stories with interesting worlds, unique abilities, and characters who continue working toward their goals.",
+                link: "https://www.imdb.com/title/tt31889371/"
+            },
+
+            "solo-leveling": {
+                title: "Solo Leveling",
+                image: "Image/manwha.jpg",
+                category: "Manhwa",
+                year: "2018",
+                genre: "Action • Fantasy • Adventure",
+                rating: "8.5/10",
+                ratingSource: "IMDb anime adaptation reference rating",
+                description:
+                    "The story follows Sung Jinwoo, a hunter who begins as one of the weakest but gains an unusual ability that allows him to grow stronger through challenging experiences.",
+                personal:
+                    "I enjoy Solo Leveling because of its artwork, character development, and exciting fantasy storyline.",
+                link: "https://www.imdb.com/title/tt21209876/"
+            }
+
+        };
+
 
         // =================================
         // PAGE NAVIGATION FUNCTION
@@ -1419,20 +1592,17 @@ A little bit of everything, always learning, and always finding my own way.
 
             const selectedPage = document.getElementById(pageId);
 
-            // Check if the selected page exists.
-            if (!selectedPage || !selectedPage.classList.contains("page-view")) {
+            if (!selectedPage ||
+                !selectedPage.classList.contains("page-view")) {
                 return;
             }
 
-            // Hide all pages.
             pageViews.forEach(page => {
                 page.classList.remove("active-page");
             });
 
-            // Show only the selected page.
             selectedPage.classList.add("active-page");
 
-            // Update active navigation button.
             navigationItems.forEach(link => {
 
                 const isActive =
@@ -1448,23 +1618,23 @@ A little bit of everything, always learning, and always finding my own way.
 
             });
 
-            // Close mobile navigation.
             navLinks.classList.remove("active");
 
             menuToggle.setAttribute("aria-expanded", "false");
             menuToggle.textContent = "☰";
             menuToggle.setAttribute("aria-label", "Open navigation");
 
-            // Update browser URL.
-            if (updateHistory && window.location.hash !== `#${pageId}`) {
+            if (updateHistory &&
+                window.location.hash !== `#${pageId}`) {
+
                 history.pushState(
                     { page: pageId },
                     "",
                     `#${pageId}`
                 );
+
             }
 
-            // Always return to the top when changing pages.
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"
@@ -1474,21 +1644,176 @@ A little bit of everything, always learning, and always finding my own way.
 
 
         // =================================
-        // CLICK NAVIGATION LINKS
+        // OPEN HOBBY DETAIL PAGE
+        // =================================
+
+        function openHobbyDetail(hobbyId, updateHistory = true) {
+
+            const hobby = hobbyData[hobbyId];
+
+            if (!hobby) return;
+
+            // Make sure the Hobbies section is visible.
+            showPage("hobbies", false);
+
+            // Update the title and poster.
+            document.getElementById("detail-title").textContent =
+                hobby.title;
+
+            document.getElementById("detail-poster").src =
+                hobby.image;
+
+            document.getElementById("detail-poster").alt =
+                hobby.title;
+
+            // Create the category, year, and genre labels.
+            const metaContainer =
+                document.getElementById("detail-meta");
+
+            metaContainer.replaceChildren();
+
+            [hobby.category, hobby.year, hobby.genre].forEach(item => {
+
+                const tag = document.createElement("span");
+
+                tag.className = "hobby-tag";
+                tag.textContent = item;
+
+                metaContainer.appendChild(tag);
+
+            });
+
+            // Update the rating.
+            const ratingContainer =
+                document.getElementById("detail-rating");
+
+            ratingContainer.replaceChildren();
+
+            const ratingText = document.createElement("span");
+            ratingText.textContent = "★ " + hobby.rating;
+
+            const ratingSource = document.createElement("small");
+            ratingSource.textContent = hobby.ratingSource;
+
+            ratingContainer.appendChild(ratingText);
+            ratingContainer.appendChild(ratingSource);
+
+            // Update descriptions.
+            document.getElementById("detail-description").textContent =
+                hobby.description;
+
+            document.getElementById("detail-personal").textContent =
+                hobby.personal;
+
+            // Update IMDb link when available.
+            const detailLink =
+                document.getElementById("detail-link");
+
+            if (hobby.link) {
+                detailLink.href = hobby.link;
+                detailLink.hidden = false;
+            } else {
+                detailLink.hidden = true;
+            }
+
+            // Switch from gallery to detail page.
+            hobbyGallery.style.display = "none";
+            hobbyDetail.classList.add("active");
+
+            // Update the URL.
+            if (updateHistory) {
+                history.pushState(
+                    { hobby: hobbyId },
+                    "",
+                    "#hobby-" + hobbyId
+                );
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =================================
+        // CLOSE HOBBY DETAIL PAGE
+        // =================================
+
+        function closeHobbyDetail(updateHistory = true) {
+
+            hobbyDetail.classList.remove("active");
+            hobbyGallery.style.display = "block";
+
+            if (updateHistory) {
+                history.pushState(
+                    { page: "hobbies" },
+                    "",
+                    "#hobbies"
+                );
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =================================
+        // CLICK HOBBY CARDS
+        // =================================
+
+        hobbyCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                const hobbyId = card.dataset.hobby;
+
+                openHobbyDetail(hobbyId);
+
+            });
+
+        });
+
+
+        // =================================
+        // BACK TO HOBBIES BUTTON
+        // =================================
+
+        backToHobbies.addEventListener("click", () => {
+
+            closeHobbyDetail();
+
+        });
+
+
+        // =================================
+        // CLICK MAIN NAVIGATION LINKS
         // =================================
 
         document.querySelectorAll('a[href^="#"]').forEach(link => {
 
             link.addEventListener("click", function(event) {
 
-                const pageId = this.getAttribute("href").substring(1);
+                const pageId =
+                    this.getAttribute("href").substring(1);
 
-                const targetPage = document.getElementById(pageId);
+                const targetPage =
+                    document.getElementById(pageId);
 
-                // Only intercept links that point to an actual page.
-                if (targetPage && targetPage.classList.contains("page-view")) {
+                if (targetPage &&
+                    targetPage.classList.contains("page-view")) {
 
                     event.preventDefault();
+
+                    // Return to the hobby gallery when opening Hobbies.
+                    if (pageId === "hobbies") {
+                        hobbyDetail.classList.remove("active");
+                        hobbyGallery.style.display = "block";
+                    }
 
                     showPage(pageId);
 
@@ -1525,9 +1850,25 @@ A little bit of everything, always learning, and always finding my own way.
 
         window.addEventListener("popstate", () => {
 
-            const pageId = window.location.hash.substring(1) || "home";
+            const currentHash =
+                window.location.hash.substring(1);
 
-            showPage(pageId, false);
+            if (currentHash.startsWith("hobby-")) {
+
+                const hobbyId = currentHash.substring(6);
+
+                openHobbyDetail(hobbyId, false);
+
+            } else {
+
+                hobbyDetail.classList.remove("active");
+                hobbyGallery.style.display = "block";
+
+                const pageId = currentHash || "home";
+
+                showPage(pageId, false);
+
+            }
 
         });
 
@@ -1536,14 +1877,29 @@ A little bit of everything, always learning, and always finding my own way.
         // OPEN PAGE FROM URL HASH
         // =================================
 
-        window.addEventListener("DOMContentLoaded", () => {
+        function loadInitialPage() {
 
-            const initialPage =
-                window.location.hash.substring(1) || "home";
+            const currentHash =
+                window.location.hash.substring(1);
+
+            if (currentHash.startsWith("hobby-")) {
+
+                const hobbyId = currentHash.substring(6);
+
+                if (hobbyData[hobbyId]) {
+                    openHobbyDetail(hobbyId, false);
+                    return;
+                }
+
+            }
+
+            const initialPage = currentHash || "home";
 
             showPage(initialPage, false);
 
-        });
+        }
+
+        loadInitialPage();
 
 
         // =================================
