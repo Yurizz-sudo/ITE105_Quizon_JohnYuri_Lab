@@ -135,10 +135,27 @@ I also enjoy reading manhwa, especially exploring its unique art styles, charact
 <!-- ========================================= -->
 <!--                MY PROJECTS                -->
 <!-- ========================================= -->
-## 💻 My Projects & Activities
+## 💻 Midterm_Task_Activities
 
-Here are some of my academic activities, programming exercises, and projects that reflect my learning journey.
-### 🧪 Academic Activities
+Here are my three midterm programming activities in Java, showcasing my understanding of arrays and methods.
+
+### 🧪 Activity 1 – Two-Dimensional Array
+
+[📄 View Activity 1 – 2D Array](./Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf)
+
+This activity uses a 3 × 3 two-dimensional array to accept nine numbers and calculate the sum of each row, column, and both diagonals.
+
+### 🧊 Activity 2 – Three-Dimensional Array
+
+[📄 View Activity 2 – 3D Array](./Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf)
+
+This activity uses a 2 × 2 × 2 three-dimensional array to accept eight numbers, calculate their total, and add 1,000 to the result.
+
+### ⚙️ Activity 3 – Methods
+
+[📄 View Activity 3 – Methods](./Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf)
+
+This activity uses Java methods to input student information and three grades, calculate the average, and display the remarks and equivalent grade.
 
 ---
 
