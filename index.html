@@ -14,9 +14,7 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         :root {
             --background: #101510;
@@ -37,13 +35,9 @@
             line-height: 1.7;
         }
 
-        a {
-            transition: 0.3s ease;
-        }
+        a { transition: 0.3s ease; }
 
-        /* =================================
-           NAVIGATION
-        ================================= */
+        /* NAVIGATION */
 
         header {
             position: sticky;
@@ -124,37 +118,23 @@
             cursor: pointer;
         }
 
-        /* =================================
-           PAGE TRANSITIONS
-        ================================= */
+        /* PAGE TRANSITIONS */
 
-        .page-view {
-            display: none;
-        }
+        .page-view { display: none; }
 
         .page-view.active-page {
             display: block;
             animation: pageFade 0.5s ease both;
         }
 
-        .hero.page-view.active-page {
-            display: flex;
-        }
+        .hero.page-view.active-page { display: flex; }
 
         @keyframes pageFade {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* =================================
-           HOME / HERO
-        ================================= */
+        /* HOME */
 
         .hero {
             position: relative;
@@ -164,17 +144,8 @@
             padding: 80px 10%;
             overflow: hidden;
             background:
-                radial-gradient(
-                    circle at 80% 45%,
-                    rgba(163, 177, 138, 0.18),
-                    transparent 30%
-                ),
-                linear-gradient(
-                    135deg,
-                    #101510 0%,
-                    #182219 55%,
-                    #101a13 100%
-                );
+                radial-gradient(circle at 80% 45%, rgba(163, 177, 138, 0.18), transparent 30%),
+                linear-gradient(135deg, #101510 0%, #182219 55%, #101a13 100%);
         }
 
         .hero-content {
@@ -187,9 +158,7 @@
             gap: clamp(35px, 7vw, 90px);
         }
 
-        .hero-text {
-            max-width: 700px;
-        }
+        .hero-text { max-width: 700px; }
 
         .subtitle {
             color: var(--purple);
@@ -286,9 +255,7 @@
             opacity: 0.85;
         }
 
-        /* =================================
-           GENERAL SECTIONS
-        ================================= */
+        /* GENERAL SECTIONS */
 
         .section {
             min-height: 75vh;
@@ -307,13 +274,9 @@
             white-space: pre-line;
         }
 
-        .alternate {
-            background: #141d15;
-        }
+        .alternate { background: #141d15; }
 
-        /* =================================
-           ABOUT ME
-        ================================= */
+        /* ABOUT */
 
         .about-content {
             display: grid;
@@ -360,9 +323,7 @@
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
         }
 
-        /* =================================
-           SKILLS
-        ================================= */
+        /* SKILLS */
 
         .skills-intro {
             max-width: 750px;
@@ -408,9 +369,7 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
 
-        .skill-card:hover::before {
-            transform: scale(1.5);
-        }
+        .skill-card:hover::before { transform: scale(1.5); }
 
         .skill-icon {
             flex-shrink: 0;
@@ -426,10 +385,7 @@
             font-size: 27px;
         }
 
-        .skill-info {
-            position: relative;
-            z-index: 1;
-        }
+        .skill-info { position: relative; z-index: 1; }
 
         .skill-info h3 {
             color: var(--accent-light);
@@ -465,9 +421,7 @@
             font-size: 14px;
         }
 
-        /* =================================
-           PROJECTS
-        ================================= */
+        /* PROJECTS */
 
         .project-card {
             background: var(--card);
@@ -477,9 +431,7 @@
             transition: 0.3s;
         }
 
-        .project-card:hover {
-            border-color: var(--accent);
-        }
+        .project-card:hover { border-color: var(--accent); }
 
         .project-card p {
             color: var(--muted);
@@ -491,9 +443,7 @@
             text-decoration: none;
         }
 
-        .project-card a:hover {
-            text-decoration: underline;
-        }
+        .project-card a:hover { text-decoration: underline; }
 
         .midterm-card {
             max-width: 750px;
@@ -511,9 +461,7 @@
             font-weight: bold;
         }
 
-        .midterm-card details summary::-webkit-details-marker {
-            display: none;
-        }
+        .midterm-card details summary::-webkit-details-marker { display: none; }
 
         .midterm-card details summary::after {
             content: "+";
@@ -521,9 +469,7 @@
             color: var(--accent-light);
         }
 
-        .midterm-card details[open] summary::after {
-            content: "−";
-        }
+        .midterm-card details[open] summary::after { content: "−"; }
 
         .activity-list {
             display: grid;
@@ -554,9 +500,7 @@
             margin-bottom: 10px;
         }
 
-        /* =================================
-           HOBBIES GALLERY
-        ================================= */
+        /* HOBBIES GALLERY */
 
         .hobby-grid {
             display: grid;
@@ -599,9 +543,7 @@
             transition: transform 0.4s ease;
         }
 
-        .hobby-card:hover img {
-            transform: scale(1.04);
-        }
+        .hobby-card:hover img { transform: scale(1.04); }
 
         .hobby-card h3 {
             color: var(--accent-light);
@@ -615,17 +557,11 @@
             font-size: 14px;
         }
 
-        .hobby-gallery {
-            animation: pageFade 0.4s ease;
-        }
+        .hobby-gallery { animation: pageFade 0.4s ease; }
 
-        /* =================================
-           HOBBY DETAIL PAGE
-        ================================= */
+        /* HOBBY DETAIL VIEW */
 
-        .hobby-detail {
-            display: none;
-        }
+        .hobby-detail { display: none; }
 
         .hobby-detail.active {
             display: block;
@@ -633,14 +569,8 @@
         }
 
         @keyframes hobbyFade {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hobby-back {
@@ -724,21 +654,48 @@
         }
 
         .hobby-rating {
-            display: inline-block;
-            color: #f5c542;
-            font-size: 25px;
-            font-weight: bold;
-            margin: 15px 0 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
         }
 
-        .hobby-rating small {
+        .rating-item {
+            padding: 14px 16px;
+            background: rgba(163, 177, 138, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .rating-score {
+            display: block;
+            color: #f5c542;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .rating-source {
             display: block;
             color: var(--muted);
             font-size: 12px;
-            font-weight: normal;
+            margin-top: 3px;
         }
 
-        .hobby-imdb-link {
+        .rating-link {
+            display: inline-block;
+            margin-top: 7px;
+            color: var(--accent-light);
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
+        .rating-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .hobby-source-link {
             display: inline-block;
             margin-top: 18px;
             padding: 9px 15px;
@@ -750,18 +707,14 @@
             font-weight: bold;
         }
 
-        .hobby-imdb-link:hover {
+        .hobby-source-link:hover {
             background: var(--accent-light);
             transform: translateY(-2px);
         }
 
-        /* =================================
-           CONTACT
-        ================================= */
+        /* CONTACT */
 
-        .contact-section {
-            text-align: center;
-        }
+        .contact-section { text-align: center; }
 
         .contact-intro {
             max-width: 600px;
@@ -827,17 +780,10 @@
             border-radius: 15px;
         }
 
-        .contact-footer h3 {
-            color: var(--accent-light);
-        }
+        .contact-footer h3 { color: var(--accent-light); }
+        .contact-footer p { color: var(--muted); }
 
-        .contact-footer p {
-            color: var(--muted);
-        }
-
-        /* =================================
-           FOOTER
-        ================================= */
+        /* FOOTER */
 
         footer {
             text-align: center;
@@ -846,18 +792,12 @@
             color: #9aa69a;
         }
 
-        /* =================================
-           RESPONSIVE DESIGN
-        ================================= */
+        /* RESPONSIVE DESIGN */
 
         @media (max-width: 1000px) {
-            .navbar {
-                padding: 14px 6%;
-            }
+            .navbar { padding: 14px 6%; }
 
-            .menu-toggle {
-                display: inline-flex;
-            }
+            .menu-toggle { display: inline-flex; }
 
             .nav-links {
                 display: none;
@@ -875,9 +815,7 @@
                 box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
             }
 
-            .nav-links.active {
-                display: flex;
-            }
+            .nav-links.active { display: flex; }
 
             .nav-links a {
                 display: flex;
@@ -889,13 +827,8 @@
         }
 
         @media (max-width: 768px) {
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skill-card {
-                padding: 22px;
-            }
+            .skills-grid { grid-template-columns: 1fr; }
+            .skill-card { padding: 22px; }
 
             .hero {
                 min-height: auto;
@@ -908,27 +841,21 @@
                 text-align: center;
             }
 
-            .hero-photo-wrap {
-                grid-row: 1;
-            }
+            .hero-photo-wrap { grid-row: 1; }
 
             .hero-photo {
                 width: min(72vw, 260px);
                 height: 300px;
             }
 
-            .hero-buttons {
-                justify-content: center;
-            }
+            .hero-buttons { justify-content: center; }
 
             .hero-text > p:not(.subtitle) {
                 margin-left: auto;
                 margin-right: auto;
             }
 
-            .section {
-                padding: 60px 7%;
-            }
+            .section { padding: 60px 7%; }
 
             .about-content {
                 grid-template-columns: 1fr;
@@ -953,9 +880,7 @@
         }
 
         @media (max-width: 600px) {
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
+            .contact-container { grid-template-columns: 1fr; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -972,13 +897,10 @@
 
 <body>
 
-    <!-- =================================
-         NAVIGATION
-    ================================= -->
+    <!-- NAVIGATION -->
 
     <header>
         <nav class="navbar">
-
             <a href="#home" class="logo">Yurizz-sudo.</a>
 
             <button
@@ -999,26 +921,19 @@
                 <li><a href="#github">⌘ Repository</a></li>
                 <li><a href="#contact">✉ Contact</a></li>
             </ul>
-
         </nav>
     </header>
 
     <main>
 
-        <!-- =================================
-             HOME PAGE
-        ================================= -->
+        <!-- HOME PAGE -->
 
         <section id="home" class="hero page-view active-page">
-
             <div class="hero-content">
 
                 <div class="hero-text">
-
                     <p class="subtitle">HELLO, I'M</p>
-
                     <h1>JOHN YURI B. QUIZON</h1>
-
                     <h2>Aspiring Student Developer | Problem Solver</h2>
 
                     <p>
@@ -1029,44 +944,29 @@
                     </p>
 
                     <div class="hero-buttons">
-
-                        <a href="#projects" class="btn primary">
-                            View My Projects
-                        </a>
-
-                        <a href="#contact" class="btn secondary">
-                            Contact Me
-                        </a>
-
+                        <a href="#projects" class="btn primary">View My Projects</a>
+                        <a href="#contact" class="btn secondary">Contact Me</a>
                     </div>
-
                 </div>
 
                 <div class="hero-photo-wrap">
-
                     <img
                         src="AboutMe.md/Profile.png"
                         alt="Portrait of John Yuri B. Quizon"
                         class="hero-photo">
-
                 </div>
 
             </div>
-
         </section>
 
-        <!-- =================================
-             ABOUT PAGE
-        ================================= -->
+        <!-- ABOUT PAGE -->
 
         <section id="about" class="section page-view">
-
             <h2>🌟 About Me</h2>
 
             <div class="about-content">
 
                 <div class="about-text">
-
                     <p>
 Hello! I'm JOHN YURI B. QUIZON, also known as Yurizz-sudo! 👋
 
@@ -1080,28 +980,21 @@ I believe there's always something new to learn, whether through experiences, ch
 
 A little bit of everything, always learning, and always finding my own way.
                     </p>
-
                 </div>
 
                 <div class="about-photo-wrap">
-
                     <img
                         src="AboutMe.md/Profile(1).png"
                         alt="John Yuri B. Quizon"
                         class="about-photo">
-
                 </div>
 
             </div>
-
         </section>
 
-        <!-- =================================
-             SKILLS PAGE
-        ================================= -->
+        <!-- SKILLS PAGE -->
 
         <section id="skills" class="section alternate page-view">
-
             <h2>🛠️ My Skills & Technologies</h2>
 
             <p class="skills-intro">
@@ -1115,10 +1008,7 @@ A little bit of everything, always learning, and always finding my own way.
                     <div class="skill-icon">🌐</div>
                     <div class="skill-info">
                         <h3>HTML</h3>
-                        <p>
-                            Used to create and structure the content
-                            and layout of web pages.
-                        </p>
+                        <p>Used to create and structure the content and layout of web pages.</p>
                         <span class="skill-category">WEB DEVELOPMENT</span>
                     </div>
                 </div>
@@ -1127,10 +1017,7 @@ A little bit of everything, always learning, and always finding my own way.
                     <div class="skill-icon">☕</div>
                     <div class="skill-info">
                         <h3>Java</h3>
-                        <p>
-                            A programming language I use to practice
-                            coding fundamentals and problem-solving.
-                        </p>
+                        <p>A programming language I use to practice coding fundamentals and problem-solving.</p>
                         <span class="skill-category">PROGRAMMING</span>
                     </div>
                 </div>
@@ -1139,10 +1026,7 @@ A little bit of everything, always learning, and always finding my own way.
                     <div class="skill-icon">🐙</div>
                     <div class="skill-info">
                         <h3>GitHub</h3>
-                        <p>
-                            Used to store, organize, and manage my
-                            programming projects and repositories.
-                        </p>
+                        <p>Used to store, organize, and manage my programming projects and repositories.</p>
                         <span class="skill-category">VERSION CONTROL</span>
                     </div>
                 </div>
@@ -1151,10 +1035,7 @@ A little bit of everything, always learning, and always finding my own way.
                     <div class="skill-icon">💻</div>
                     <div class="skill-info">
                         <h3>Visual Studio Code</h3>
-                        <p>
-                            My code editor for writing, editing,
-                            and organizing programming files.
-                        </p>
+                        <p>My code editor for writing, editing, and organizing programming files.</p>
                         <span class="skill-category">DEVELOPMENT TOOL</span>
                     </div>
                 </div>
@@ -1167,25 +1048,17 @@ A little bit of everything, always learning, and always finding my own way.
                 and continuous learning. I'm always open to exploring
                 new technologies and improving my abilities.
             </div>
-
         </section>
 
-        <!-- =================================
-             PROJECTS PAGE
-        ================================= -->
+        <!-- PROJECTS PAGE -->
 
         <section id="projects" class="section page-view">
-
             <h2>💻 My GitHub Projects</h2>
 
-            <p>
-                Here are my programming activities and laboratory tasks.
-            </p>
+            <p>Here are my programming activities and laboratory tasks.</p>
 
             <div class="project-card midterm-card">
-
                 <details>
-
                     <summary>📁 My Midterm Task</summary>
 
                     <div class="activity-list">
@@ -1193,10 +1066,8 @@ A little bit of everything, always learning, and always finding my own way.
                         <div class="activity-item">
                             <h3>Activity 1</h3>
                             <p>Three-Dimensional Array</p>
-                            <a
-                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
+                               target="_blank" rel="noopener noreferrer">
                                 View Activity →
                             </a>
                         </div>
@@ -1204,10 +1075,8 @@ A little bit of everything, always learning, and always finding my own way.
                         <div class="activity-item">
                             <h3>Activity 2</h3>
                             <p>Two-Dimensional Array</p>
-                            <a
-                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
+                               target="_blank" rel="noopener noreferrer">
                                 View Activity →
                             </a>
                         </div>
@@ -1215,29 +1084,20 @@ A little bit of everything, always learning, and always finding my own way.
                         <div class="activity-item">
                             <h3>Activity 3</h3>
                             <p>Methods - Grade Computation</p>
-                            <a
-                                href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
+                               target="_blank" rel="noopener noreferrer">
                                 View Activity →
                             </a>
                         </div>
 
                     </div>
-
                 </details>
-
             </div>
-
         </section>
 
-        <!-- =================================
-             HOBBIES PAGE
-        ================================= -->
+        <!-- HOBBIES PAGE -->
 
         <section id="hobbies" class="section alternate page-view">
-
-            <!-- HOBBY GALLERY -->
 
             <div id="hobby-gallery" class="hobby-gallery">
 
@@ -1254,113 +1114,83 @@ A little bit of everything, always learning, and always finding my own way.
                     <button class="hobby-card" type="button" data-hobby="again">
                         <img src="Image/Kdrama.jpg" alt="Again My Life">
                         <h3>📺 Again My Life</h3>
-                        <p>
-                            A Korean drama about justice, second chances,
-                            and revenge.
-                        </p>
+                        <p>A Korean drama about justice, second chances, and revenge.</p>
                     </button>
 
                     <button class="hobby-card" type="button" data-hobby="eighty-six">
                         <img src="Image/Anime.jpg" alt="86 Eighty Six">
                         <h3>⭐ Eighty Six</h3>
-                        <p>
-                            One of my favorite anime series.
-                        </p>
+                        <p>One of my favorite anime series.</p>
                     </button>
 
                     <button class="hobby-card" type="button" data-hobby="mlbb">
                         <img src="Image/GAME.jpg" alt="Mobile Legends">
                         <h3>🎮 Mobile Legends</h3>
-                        <p>
-                            A game I enjoy playing during my free time.
-                        </p>
+                        <p>A game I enjoy playing during my free time.</p>
                     </button>
 
                     <button class="hobby-card" type="button" data-hobby="wistoria">
                         <img src="Image/Manga.jpg" alt="Wistoria Wand and Sword">
                         <h3>📖 Wistoria: Wand and Sword</h3>
-                        <p>
-                            A fantasy story filled with magic and adventure.
-                        </p>
+                        <p>A fantasy story filled with magic and adventure.</p>
                     </button>
 
                     <button class="hobby-card" type="button" data-hobby="solo-leveling">
                         <img src="Image/manwha.jpg" alt="Solo Leveling">
                         <h3>📚 Solo Leveling</h3>
-                        <p>
-                            A favorite manhwa with an exciting fantasy world.
-                        </p>
+                        <p>A favorite manhwa with an exciting fantasy world.</p>
                     </button>
 
                 </div>
-
             </div>
 
-            <!-- INDIVIDUAL HOBBY DETAIL PAGE -->
+            <!-- HOBBY DETAIL VIEW -->
 
             <div id="hobby-detail" class="hobby-detail">
 
-                <button
-                    class="hobby-back"
-                    id="backToHobbies"
-                    type="button">
+                <button class="hobby-back" id="backToHobbies" type="button">
                     ← Back to Hobbies
                 </button>
 
                 <div class="hobby-detail-content">
 
-                    <img
-                        id="detail-poster"
-                        class="hobby-detail-poster"
-                        src=""
-                        alt="">
+                    <img id="detail-poster"
+                         class="hobby-detail-poster"
+                         src=""
+                         alt="">
 
                     <div class="hobby-detail-info">
 
                         <h2 id="detail-title"></h2>
 
-                        <div
-                            class="hobby-meta"
-                            id="detail-meta">
-                        </div>
+                        <div class="hobby-meta" id="detail-meta"></div>
 
-                        <div
-                            class="hobby-rating"
-                            id="detail-rating">
-                        </div>
+                        <div class="hobby-rating" id="detail-rating"></div>
 
                         <h3>About</h3>
-
                         <p id="detail-description"></p>
 
                         <h3>Why I Like It</h3>
-
                         <p id="detail-personal"></p>
 
-                        <a
-                            id="detail-link"
-                            class="hobby-imdb-link"
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            hidden>
-                            View on IMDb →
+                        <a id="detail-link"
+                           class="hobby-source-link"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           hidden>
+                            View Rating Source →
                         </a>
 
                     </div>
-
                 </div>
-
             </div>
 
         </section>
 
-        <!-- =================================
-             GITHUB REPOSITORY PAGE
-        ================================= -->
+        <!-- GITHUB REPOSITORY PAGE -->
 
         <section id="github" class="section page-view">
-
             <h2>💻 My GitHub Repository</h2>
 
             <p>
@@ -1370,7 +1200,6 @@ A little bit of everything, always learning, and always finding my own way.
             </p>
 
             <div class="project-card midterm-card">
-
                 <h3>🌿 Yurizz-sudo</h3>
 
                 <p>
@@ -1378,23 +1207,17 @@ A little bit of everything, always learning, and always finding my own way.
                     source codes, and academic programming activities.
                 </p>
 
-                <a
-                    href="https://github.com/Yurizz-sudo"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                <a href="https://github.com/Yurizz-sudo"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Explore My GitHub Profile →
                 </a>
-
             </div>
-
         </section>
 
-        <!-- =================================
-             CONTACT PAGE
-        ================================= -->
+        <!-- CONTACT PAGE -->
 
         <section id="contact" class="section contact-section page-view">
-
             <h2>Let's Connect</h2>
 
             <p class="contact-intro">
@@ -1411,31 +1234,27 @@ A little bit of everything, always learning, and always finding my own way.
                     <span>Call Me →</span>
                 </a>
 
-                <a
-                    href="mailto:quizonjohnyuri@gmail.com"
-                    class="contact-card">
+                <a href="mailto:quizonjohnyuri@gmail.com" class="contact-card">
                     <div class="contact-icon">✉</div>
                     <h3>Email</h3>
                     <p>quizonjohnyuri@gmail.com</p>
                     <span>Send Email →</span>
                 </a>
 
-                <a
-                    href="https://www.facebook.com/johnyuri.quizon.2024"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-card">
+                <a href="https://www.facebook.com/johnyuri.quizon.2024"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card">
                     <div class="contact-icon">f</div>
                     <h3>Facebook</h3>
                     <p>johnyuri Quizon</p>
                     <span>Visit Profile →</span>
                 </a>
 
-                <a
-                    href="https://www.instagram.com/notyet_yrz/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-card">
+                <a href="https://www.instagram.com/notyet_yrz/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card">
                     <div class="contact-icon">◎</div>
                     <h3>Instagram</h3>
                     <p>@notyet_yrz</p>
@@ -1445,52 +1264,34 @@ A little bit of everything, always learning, and always finding my own way.
             </div>
 
             <div class="contact-footer">
-
                 <h3>Thank You for Visiting My Portfolio!</h3>
-
-                <p>
-                    I'm always open to learning, connecting, and growing.
-                </p>
-
+                <p>I'm always open to learning, connecting, and growing.</p>
             </div>
-
         </section>
 
     </main>
 
-    <!-- =================================
-         FOOTER
-    ================================= -->
+    <!-- FOOTER -->
 
     <footer>
-
         <p>
             © <span id="year"></span>
             JOHN YURI B. QUIZON.
             All rights reserved.
         </p>
-
         <p>Made with 💚 by Yurizz-sudo</p>
-
     </footer>
 
-    <!-- =================================
-         JAVASCRIPT
-    ================================= -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
-        // =================================
         // SELECT ELEMENTS
-        // =================================
 
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
 
-        const navigationItems = document.querySelectorAll(
-            ".nav-links a"
-        );
-
+        const navigationItems = document.querySelectorAll(".nav-links a");
         const pageViews = document.querySelectorAll(".page-view");
 
         const hobbyGallery = document.getElementById("hobby-gallery");
@@ -1500,9 +1301,7 @@ A little bit of everything, always learning, and always finding my own way.
         const backToHobbies = document.getElementById("backToHobbies");
 
 
-        // =================================
-        // HOBBY INFORMATION
-        // =================================
+        // HOBBY INFORMATION AND RATINGS
 
         const hobbyData = {
 
@@ -1512,14 +1311,22 @@ A little bit of everything, always learning, and always finding my own way.
                 category: "Korean Drama",
                 year: "2022",
                 genre: "Action • Crime • Drama • Fantasy",
-                rating: "7.7/10",
-                ratingSource: "IMDb reference rating",
+
+                ratings: [
+                    {
+                        score: "7.7/10",
+                        source: "IMDb rating",
+                        url: "https://www.imdb.com/title/tt15580450/"
+                    }
+                ],
+
                 description:
                     "A prosecutor investigating a powerful corrupt politician is given another chance at life. With a second opportunity, he prepares to uncover corruption and bring his enemy to justice.",
+
                 personal:
-                    "I enjoy this drama because of its interesting storyline, clever plot, and the way it combines action, mystery, and justice.",
-                link: "https://www.imdb.com/title/tt15580450/"
+                    "I enjoy this drama because of its interesting storyline, clever plot, and the way it combines action, mystery, and justice."
             },
+
 
             "eighty-six": {
                 title: "86 -EIGHTY SIX-",
@@ -1527,14 +1334,22 @@ A little bit of everything, always learning, and always finding my own way.
                 category: "Anime",
                 year: "2021–2022",
                 genre: "Sci-Fi • Drama • Action",
-                rating: "8.3/10",
-                ratingSource: "IMDb reference rating",
+
+                ratings: [
+                    {
+                        score: "8.35/10",
+                        source: "MyAnimeList score",
+                        url: "https://myanimelist.net/anime/41457/86"
+                    }
+                ],
+
                 description:
                     "In a world divided by conflict, a group of young soldiers known as the Eighty-Six fight on the battlefield while facing discrimination and difficult realities.",
+
                 personal:
-                    "This is one of my favorite anime because of its emotional storytelling, memorable characters, and meaningful themes.",
-                link: "https://www.imdb.com/title/tt13718450/"
+                    "This is one of my favorite anime because of its emotional storytelling, memorable characters, and meaningful themes."
             },
+
 
             "mlbb": {
                 title: "Mobile Legends: Bang Bang",
@@ -1542,29 +1357,50 @@ A little bit of everything, always learning, and always finding my own way.
                 category: "Mobile Game",
                 year: "2016",
                 genre: "MOBA • Strategy • Multiplayer",
-                rating: "Not rated yet",
-                ratingSource: "Personal rating",
+
+                ratings: [
+                    {
+                        score: "3.8/5",
+                        source: "Google Play Store • 39.3M reviews",
+                        url: "https://play.google.com/store/apps/details?gl=ph&hl=en&id=com.mobile.legends"
+                    },
+                    {
+                        score: "4.1/5",
+                        source: "Apple App Store Philippines • 1.3M ratings",
+                        url: "https://apps.apple.com/ph/app/mobile-legends-bang-bang/id1160056295"
+                    }
+                ],
+
                 description:
-                    "Mobile Legends: Bang Bang is a multiplayer online battle arena game where players work together in teams and use different heroes with unique abilities.",
+                    "Mobile Legends: Bang Bang is a multiplayer online battle arena game where players work together in teams and use different heroes with unique abilities. Players cooperate, plan strategies, and compete against another team.",
+
                 personal:
-                    "I enjoy playing Mobile Legends during my free time. It is a fun way to experience teamwork, strategy, and friendly competition.",
-                link: ""
+                    "I enjoy playing Mobile Legends during my free time. It is a fun way to experience teamwork, strategy, and friendly competition."
             },
+
 
             "wistoria": {
                 title: "Wistoria: Wand and Sword",
                 image: "Image/Manga.jpg",
-                category: "Manga / Anime Adaptation",
-                year: "2024",
+                category: "Manga",
+                year: "2020–Present",
                 genre: "Fantasy • Action • Adventure",
-                rating: "7.7/10",
-                ratingSource: "IMDb TV adaptation reference rating",
+
+                ratings: [
+                    {
+                        score: "7.88/10",
+                        source: "MyAnimeList-attributed manga score",
+                        url: "https://airichart.com/manga/746814d0-a38b-40e5-98ea-4f7d4e09c56e"
+                    }
+                ],
+
                 description:
                     "Will Serfort attends a magic academy despite being unable to use magic. Instead, he relies on his sword skills as he works toward a promise that matters deeply to him.",
+
                 personal:
-                    "I enjoy fantasy stories with interesting worlds, unique abilities, and characters who continue working toward their goals.",
-                link: "https://www.imdb.com/title/tt31889371/"
+                    "I enjoy fantasy stories with interesting worlds, unique abilities, and characters who continue working toward their goals."
             },
+
 
             "solo-leveling": {
                 title: "Solo Leveling",
@@ -1572,21 +1408,26 @@ A little bit of everything, always learning, and always finding my own way.
                 category: "Manhwa",
                 year: "2018",
                 genre: "Action • Fantasy • Adventure",
-                rating: "8.5/10",
-                ratingSource: "IMDb anime adaptation reference rating",
+
+                ratings: [
+                    {
+                        score: "8.54/10",
+                        source: "MyAnimeList manhwa score",
+                        url: "https://myanimelist.net/manga/121496/Solo_Leveling"
+                    }
+                ],
+
                 description:
                     "The story follows Sung Jinwoo, a hunter who begins as one of the weakest but gains an unusual ability that allows him to grow stronger through challenging experiences.",
+
                 personal:
-                    "I enjoy Solo Leveling because of its artwork, character development, and exciting fantasy storyline.",
-                link: "https://www.imdb.com/title/tt21209876/"
+                    "I enjoy Solo Leveling because of its artwork, character development, and exciting fantasy storyline."
             }
 
         };
 
 
-        // =================================
-        // PAGE NAVIGATION FUNCTION
-        // =================================
+        // PAGE NAVIGATION
 
         function showPage(pageId, updateHistory = true) {
 
@@ -1615,7 +1456,6 @@ A little bit of everything, always learning, and always finding my own way.
                 } else {
                     link.removeAttribute("aria-current");
                 }
-
             });
 
             navLinks.classList.remove("active");
@@ -1632,20 +1472,16 @@ A little bit of everything, always learning, and always finding my own way.
                     "",
                     `#${pageId}`
                 );
-
             }
 
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"
             });
-
         }
 
 
-        // =================================
-        // OPEN HOBBY DETAIL PAGE
-        // =================================
+        // OPEN A HOBBY DETAIL
 
         function openHobbyDetail(hobbyId, updateHistory = true) {
 
@@ -1653,20 +1489,19 @@ A little bit of everything, always learning, and always finding my own way.
 
             if (!hobby) return;
 
-            // Make sure the Hobbies section is visible.
+            // Keep the main Hobbies page visible.
             showPage("hobbies", false);
 
-            // Update the title and poster.
+            // Update the poster and title.
+            const poster = document.getElementById("detail-poster");
+
+            poster.src = hobby.image;
+            poster.alt = hobby.title;
+
             document.getElementById("detail-title").textContent =
                 hobby.title;
 
-            document.getElementById("detail-poster").src =
-                hobby.image;
-
-            document.getElementById("detail-poster").alt =
-                hobby.title;
-
-            // Create the category, year, and genre labels.
+            // Update category, year, and genre.
             const metaContainer =
                 document.getElementById("detail-meta");
 
@@ -1680,23 +1515,48 @@ A little bit of everything, always learning, and always finding my own way.
                 tag.textContent = item;
 
                 metaContainer.appendChild(tag);
-
             });
 
-            // Update the rating.
+            // Update ratings.
             const ratingContainer =
                 document.getElementById("detail-rating");
 
             ratingContainer.replaceChildren();
 
-            const ratingText = document.createElement("span");
-            ratingText.textContent = "★ " + hobby.rating;
+            hobby.ratings.forEach(rating => {
 
-            const ratingSource = document.createElement("small");
-            ratingSource.textContent = hobby.ratingSource;
+                const ratingItem = document.createElement("div");
+                ratingItem.className = "rating-item";
 
-            ratingContainer.appendChild(ratingText);
-            ratingContainer.appendChild(ratingSource);
+                const score = document.createElement("span");
+                score.className = "rating-score";
+                score.textContent = "★ " + rating.score;
+
+                const source = document.createElement("span");
+                source.className = "rating-source";
+                source.textContent = rating.source;
+
+                const link = document.createElement("a");
+                link.className = "rating-link";
+                link.href = rating.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View rating source →";
+
+                ratingItem.appendChild(score);
+                ratingItem.appendChild(source);
+                ratingItem.appendChild(link);
+
+                ratingContainer.appendChild(ratingItem);
+            });
+
+            // Add rating update note.
+            const ratingNote = document.createElement("p");
+            ratingNote.className = "rating-note";
+            ratingNote.textContent =
+                "Note: Ratings may change over time depending on user reviews and platform updates.";
+
+            ratingContainer.appendChild(ratingNote);
 
             // Update descriptions.
             document.getElementById("detail-description").textContent =
@@ -1705,22 +1565,25 @@ A little bit of everything, always learning, and always finding my own way.
             document.getElementById("detail-personal").textContent =
                 hobby.personal;
 
-            // Update IMDb link when available.
+            // Show the appropriate main source link.
             const detailLink =
                 document.getElementById("detail-link");
 
-            if (hobby.link) {
-                detailLink.href = hobby.link;
-                detailLink.hidden = false;
+            detailLink.href = hobby.ratings[0].url;
+            detailLink.hidden = false;
+
+            // Change the button text based on the hobby.
+            if (hobbyId === "mlbb") {
+                detailLink.textContent = "View App Store Ratings →";
             } else {
-                detailLink.hidden = true;
+                detailLink.textContent = "View Rating Source →";
             }
 
-            // Switch from gallery to detail page.
+            // Switch gallery to detail view.
             hobbyGallery.style.display = "none";
             hobbyDetail.classList.add("active");
 
-            // Update the URL.
+            // Update browser URL.
             if (updateHistory) {
                 history.pushState(
                     { hobby: hobbyId },
@@ -1733,13 +1596,10 @@ A little bit of everything, always learning, and always finding my own way.
                 top: 0,
                 behavior: "smooth"
             });
-
         }
 
 
-        // =================================
-        // CLOSE HOBBY DETAIL PAGE
-        // =================================
+        // CLOSE HOBBY DETAIL
 
         function closeHobbyDetail(updateHistory = true) {
 
@@ -1758,13 +1618,10 @@ A little bit of everything, always learning, and always finding my own way.
                 top: 0,
                 behavior: "smooth"
             });
-
         }
 
 
-        // =================================
         // CLICK HOBBY CARDS
-        // =================================
 
         hobbyCards.forEach(card => {
 
@@ -1773,26 +1630,18 @@ A little bit of everything, always learning, and always finding my own way.
                 const hobbyId = card.dataset.hobby;
 
                 openHobbyDetail(hobbyId);
-
             });
-
         });
 
 
-        // =================================
         // BACK TO HOBBIES BUTTON
-        // =================================
 
         backToHobbies.addEventListener("click", () => {
-
             closeHobbyDetail();
-
         });
 
 
-        // =================================
-        // CLICK MAIN NAVIGATION LINKS
-        // =================================
+        // MAIN NAVIGATION LINKS
 
         document.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -1809,44 +1658,34 @@ A little bit of everything, always learning, and always finding my own way.
 
                     event.preventDefault();
 
-                    // Return to the hobby gallery when opening Hobbies.
                     if (pageId === "hobbies") {
                         hobbyDetail.classList.remove("active");
                         hobbyGallery.style.display = "block";
                     }
 
                     showPage(pageId);
-
                 }
-
             });
-
         });
 
 
-        // =================================
         // MOBILE MENU
-        // =================================
 
         menuToggle.addEventListener("click", () => {
 
             const isOpen = navLinks.classList.toggle("active");
 
             menuToggle.setAttribute("aria-expanded", isOpen);
-
             menuToggle.textContent = isOpen ? "×" : "☰";
 
             menuToggle.setAttribute(
                 "aria-label",
                 isOpen ? "Close navigation" : "Open navigation"
             );
-
         });
 
 
-        // =================================
         // BROWSER BACK AND FORWARD BUTTONS
-        // =================================
 
         window.addEventListener("popstate", () => {
 
@@ -1857,7 +1696,9 @@ A little bit of everything, always learning, and always finding my own way.
 
                 const hobbyId = currentHash.substring(6);
 
-                openHobbyDetail(hobbyId, false);
+                if (hobbyData[hobbyId]) {
+                    openHobbyDetail(hobbyId, false);
+                }
 
             } else {
 
@@ -1867,15 +1708,11 @@ A little bit of everything, always learning, and always finding my own way.
                 const pageId = currentHash || "home";
 
                 showPage(pageId, false);
-
             }
-
         });
 
 
-        // =================================
         // OPEN PAGE FROM URL HASH
-        // =================================
 
         function loadInitialPage() {
 
@@ -1890,21 +1727,17 @@ A little bit of everything, always learning, and always finding my own way.
                     openHobbyDetail(hobbyId, false);
                     return;
                 }
-
             }
 
             const initialPage = currentHash || "home";
 
             showPage(initialPage, false);
-
         }
 
         loadInitialPage();
 
 
-        // =================================
         // AUTOMATIC COPYRIGHT YEAR
-        // =================================
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
