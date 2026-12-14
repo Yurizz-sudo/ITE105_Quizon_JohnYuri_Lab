@@ -39,6 +39,11 @@
         }
 
         /* NAVIGATION */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
         header {
             position: sticky;
             top: 0;
@@ -46,42 +51,79 @@
         }
 
         .navbar {
+            position: relative;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 8%;
-            background: var(--secondary);
+            gap: 24px;
+            padding: 16px 7%;
+            background: rgba(21, 29, 22, 0.97);
             border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
         }
 
         .logo {
-            color: var(--purple);
+            flex-shrink: 0;
+            color: var(--accent-light);
             font-size: 23px;
             font-weight: bold;
+            letter-spacing: 0.5px;
             text-decoration: none;
         }
 
         .nav-links {
             display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
             list-style: none;
-            gap: 25px;
+            gap: 12px 20px;
+            margin: 0;
+            padding: 0;
         }
 
         .nav-links a {
+            position: relative;
+            display: inline-block;
+            padding: 7px 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
             text-decoration: none;
-            color: var(--text);
+            transition: color 0.3s ease;
         }
 
-        .nav-links a:hover {
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--accent-light);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
         }
 
         .menu-toggle {
             display: none;
+            align-items: center;
+            justify-content: center;
             background: none;
-            color: var(--text);
-            border: none;
-            font-size: 27px;
+            color: var(--accent-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 25px;
             cursor: pointer;
         }
 
@@ -414,91 +456,128 @@
             color: var(--muted);
         }
 
-           
-/* CONTACT SECTION */
-.contact-section {
-    text-align: center;
-}
+        /* CONTACT SECTION */
+        .contact-section {
+            text-align: center;
+        }
 
-.contact-intro {
-    max-width: 600px;
-    margin: 0 auto 40px;
-    color: var(--muted);
-    line-height: 1.8;
-}
+        .contact-intro {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
 
-.contact-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    max-width: 850px;
-    margin: 0 auto;
-}
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
 
-.contact-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 30px 20px;
-    text-decoration: none;
-    color: var(--text);
-    transition: all 0.3s ease;
-}
+        .contact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
 
-.contact-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 25px rgba(163, 177, 138, 0.12);
-}
+        .contact-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(163, 177, 138, 0.12);
+        }
 
-.contact-icon {
-    font-size: 35px;
-    color: var(--accent);
-    margin-bottom: 15px;
-}
+        .contact-icon {
+            font-size: 35px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
 
-.contact-card h3 {
-    margin-bottom: 10px;
-    color: var(--accent-light);
-}
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--accent-light);
+        }
 
-.contact-card p {
-    color: var(--muted);
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
+        .contact-card p {
+            color: var(--muted);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
 
-.contact-card span {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--accent);
-    font-weight: bold;
-    font-size: 14px;
-}
+        .contact-card span {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 14px;
+        }
 
-.contact-footer {
-    margin-top: 45px;
-    padding: 25px;
-    background: var(--secondary);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-}
+        .contact-footer {
+            margin-top: 45px;
+            padding: 25px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
 
-.contact-footer h3 {
-    color: var(--accent-light);
-}
+        .contact-footer h3 {
+            color: var(--accent-light);
+        }
 
-.contact-footer p {
-    color: var(--muted);
-}
+        .contact-footer p {
+            color: var(--muted);
+        }
 
-/* MOBILE RESPONSIVENESS */
-@media (max-width: 600px) {
-    .contact-container {
-        grid-template-columns: 1fr;
-    }
-}
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 600px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
 
+        /* RESPONSIVE NAVIGATION */
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 14px 6%;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                padding: 14px 6% 20px;
+                background: #151d16;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 10px 4px;
+            }
+
+            .nav-links a::after {
+                bottom: 3px;
+            }
+        }
 
         /* FOOTER */
         footer {
@@ -510,25 +589,6 @@
 
         /* MOBILE RESPONSIVENESS */
         @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 65px;
-                left: 0;
-                width: 100%;
-                background: var(--secondary);
-                padding: 20px 8%;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
             .hero {
                 min-height: auto;
                 padding: 65px 7%;
@@ -587,7 +647,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#hobbies">Hobbies</a></li>
-               <li><a href="#Github">My Repository</a></li>
+                <li><a href="#github">My GitHub Repository</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -751,7 +811,7 @@ A little bit of everything, always learning, and always finding my own way.
                 <div class="hobby-card">
                     <img src="Image/Anime.jpg"
                          alt="86 Eighty Six anime">
-                    <h3>⭐ Eighty Six </h3>
+                    <h3>⭐ Eighty Six</h3>
                     <p>
                         One of my favorite anime is
                         86 -EIGHTY SIX-.
@@ -771,7 +831,7 @@ A little bit of everything, always learning, and always finding my own way.
                 <div class="hobby-card">
                     <img src="Image/Manga.jpg"
                          alt="Manga">
-                    <h3>📖 Wistoria: Wand and Sword </h3>
+                    <h3>📖 Wistoria: Wand and Sword</h3>
                     <p>
                         I enjoy reading manga and discovering
                         interesting stories and characters.
@@ -791,93 +851,92 @@ A little bit of everything, always learning, and always finding my own way.
             </div>
         </section>
 
-       
-<!-- MY GITHUB REPOSITORY -->
-<section id="Github" class="section">
-    <h2>💻 My GitHub Repository</h2>
+        <!-- MY GITHUB REPOSITORY -->
+        <section id="github" class="section">
+            <h2>💻 My GitHub Repository</h2>
 
-    <p>
-        Welcome to my GitHub profile!
-        Here you can explore my programming activities,
-        projects, and coding journey.
-    </p>
+            <p>
+                Welcome to my GitHub profile!
+                Here you can explore my programming activities,
+                projects, and coding journey.
+            </p>
 
-    <div class="project-card midterm-card">
-        <h3>🌿 Yurizz-sudo</h3>
+            <div class="project-card midterm-card">
+                <h3>🌿 Yurizz-sudo</h3>
 
-        <p>
-            Visit my GitHub profile to see my repositories,
-            source codes, and academic programming activities.
-        </p>
+                <p>
+                    Visit my GitHub profile to see my repositories,
+                    source codes, and academic programming activities.
+                </p>
 
-        <a
-            href="https://github.com/Yurizz-sudo"
-            target="_blank"
-            rel="noopener noreferrer">
-            Explore My GitHub Profile →
-        </a>
-    </div>
-</section>
+                <a
+                    href="https://github.com/Yurizz-sudo"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Explore My GitHub Profile →
+                </a>
+            </div>
+        </section>
 
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section contact-section">
+            <h2>Let's Connect</h2>
 
+            <p class="contact-intro">
+                Have a project, question, or just want to connect?
+                Feel free to reach out to me through any of my platforms.
+            </p>
 
-<!-- CONTACT SECTION -->
-<section id="contact" class="section contact-section">
-    <h2>Let's Connect</h2>
+            <div class="contact-container">
 
-    <p class="contact-intro">
-        Have a project, question, or just want to connect?
-        Feel free to reach out to me through any of my platforms.
-    </p>
+                <!-- PHONE -->
+                <a href="tel:09916288219" class="contact-card">
+                    <div class="contact-icon">☎</div>
+                    <h3>Contact Number</h3>
+                    <p>09916288219</p>
+                    <span>Call Me →</span>
+                </a>
 
-    <div class="contact-container">
+                <!-- EMAIL -->
+                <a href="mailto:quizonjohnyuri@gmail.com"
+                   class="contact-card">
+                    <div class="contact-icon">✉</div>
+                    <h3>Email</h3>
+                    <p>quizonjohnyuri@gmail.com</p>
+                    <span>Send Email →</span>
+                </a>
 
-        <!-- PHONE -->
-        <a href="tel:09916288219" class="contact-card">
-            <div class="contact-icon">☎</div>
-            <h3>Contact Number</h3>
-            <p>09916288219</p>
-            <span>Call Me →</span>
-        </a>
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/johnyuri.quizon.2024"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card">
+                    <div class="contact-icon">f</div>
+                    <h3>Facebook</h3>
+                    <p>johnyuri Quizon</p>
+                    <span>Visit Profile →</span>
+                </a>
 
-        <!-- EMAIL -->
-        <a href="mailto:quizonjohnyuri@gmail.com"
-           class="contact-card">
-            <div class="contact-icon">✉</div>
-            <h3>Email</h3>
-            <p>quizonjohnyuri@gmail.com</p>
-            <span>Send Email →</span>
-        </a>
+                <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/notyet_yrz/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card">
+                    <div class="contact-icon">◎</div>
+                    <h3>Instagram</h3>
+                    <p>@notyet_yrz</p>
+                    <span>Follow Me →</span>
+                </a>
 
-        <!-- FACEBOOK -->
-        <a href="https://www.facebook.com/johnyuri.quizon.2024"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="contact-card">
-            <div class="contact-icon">f</div>
-            <h3>Facebook</h3>
-            <p>johnyuri Quizon</p>
-            <span>Visit Profile →</span>
-        </a>
+            </div>
 
-        <!-- INSTAGRAM -->
-        <a href="https://www.instagram.com/notyet_yrz/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="contact-card">
-            <div class="contact-icon">◎</div>
-            <h3>Instagram</h3>
-            <p>@notyet_yrz</p>
-            <span>Follow Me →</span>
-        </a>
+            <div class="contact-footer">
+                <h3>Thank You for Visiting My Portfolio!</h3>
+                <p>I'm always open to learning, connecting, and growing.</p>
+            </div>
+        </section>
 
-    </div>
-
-    <div class="contact-footer">
-        <h3>Thank You for Visiting My Portfolio!</h3>
-        <p>I'm always open to learning, connecting, and growing.</p>
-    </div>
-</section>
+    </main>
 
     <!-- FOOTER -->
     <footer>
@@ -892,46 +951,70 @@ A little bit of everything, always learning, and always finding my own way.
 
     <!-- JAVASCRIPT -->
     <script>
-
-        // Mobile navigation
-        const menuToggle =
-            document.getElementById("menuToggle");
-
-        const navLinks =
-            document.getElementById("navLinks");
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const navigationItems = navLinks.querySelectorAll("a");
 
         menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
 
-            const isOpen =
-                navLinks.classList.toggle("active");
-
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "×" : "☰";
             menuToggle.setAttribute(
-                "aria-expanded",
-                isOpen
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
             );
-
         });
 
-        // Close navigation after clicking a link
-        navLinks.querySelectorAll("a").forEach(link => {
-
+        // Close the mobile menu after selecting a section.
+        navigationItems.forEach(link => {
             link.addEventListener("click", () => {
-
                 navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-label", "Open navigation");
+            });
+        });
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+        // Highlight the navigation item for the section being viewed.
+        const pageSections = document.querySelectorAll("main section[id]");
 
+        function updateActiveNavigation() {
+            let currentSection = "home";
+            const scrollPosition = window.scrollY + 150;
+
+            pageSections.forEach(section => {
+                if (scrollPosition >= section.offsetTop) {
+                    currentSection = section.id;
+                }
             });
 
-        });
+            navigationItems.forEach(link => {
+                const isActive =
+                    link.getAttribute("href") === `#${currentSection}`;
+
+                link.classList.toggle("active", isActive);
+
+                if (isActive) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateActiveNavigation,
+            { passive: true }
+        );
+
+        window.addEventListener("load", updateActiveNavigation);
 
         // Automatic copyright year
         document.getElementById("year").textContent =
             new Date().getFullYear();
-
     </script>
 
 </body>
