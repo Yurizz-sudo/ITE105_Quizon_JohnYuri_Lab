@@ -140,10 +140,6 @@ I also enjoy reading manhwa, especially exploring its unique art styles, charact
 Here are some of my academic activities, programming exercises, and projects that reflect my learning journey.
 ### 🧪 Academic Activities
 
-**Intermediate Programming**
-[Midterm Lab Task #1](https://github.com/Yurizz-sudo/Intermediate-ProgrammingIntermediate-Programming/main/MIDTERM/THREE%20DIMENTIONAL.pdf) - Two-Dimensional Array: Row Sum, Column Sum, and Diagonal Sum
-
-[Midterm Lab Task #2](https://github.com/Yurizz-sudo/Intermediate-Programming) - Three-Dimensional Array: Total Sum and Element Count
 ---
 
 <!-- ========================================= -->
