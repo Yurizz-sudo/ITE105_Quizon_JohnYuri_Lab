@@ -1,1 +1,0 @@
-# ITE105_Quizon_JohnYuri_Lab
