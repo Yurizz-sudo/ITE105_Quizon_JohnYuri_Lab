@@ -1670,59 +1670,50 @@ A little bit of everything, always learning, and always finding my own way.
         };
 
 
-        // PAGE NAVIGATION
+              // PROJECT CATEGORY NAVIGATION
 
-        function showPage(pageId, updateHistory = true) {
+        const projectTabs =
+            document.querySelectorAll(".project-tab");
 
-            const selectedPage = document.getElementById(pageId);
+        const midtermProjects =
+            document.getElementById("midterm-projects");
 
-            if (!selectedPage ||
-                !selectedPage.classList.contains("page-view")) {
-                return;
-            }
+        const finalProjects =
+            document.getElementById("final-projects");
 
-            pageViews.forEach(page => {
-                page.classList.remove("active-page");
+
+        projectTabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                const selectedCategory =
+                    tab.dataset.projectTab;
+
+                // Update active category button.
+                projectTabs.forEach(button => {
+
+                    const isActive =
+                        button === tab;
+
+                    button.classList.toggle("active", isActive);
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        isActive
+                    );
+
+                });
+
+                // Show the selected activities.
+                midtermProjects.hidden =
+                    selectedCategory !== "midterm";
+
+                finalProjects.hidden =
+                    selectedCategory !== "final";
+
             });
 
-            selectedPage.classList.add("active-page");
-
-            navigationItems.forEach(link => {
-
-                const isActive =
-                    link.getAttribute("href") === `#${pageId}`;
-
-                link.classList.toggle("active", isActive);
-
-                if (isActive) {
-                    link.setAttribute("aria-current", "page");
-                } else {
-                    link.removeAttribute("aria-current");
-                }
-            });
-
-            navLinks.classList.remove("active");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-label", "Open navigation");
-
-            if (updateHistory &&
-                window.location.hash !== `#${pageId}`) {
-
-                history.pushState(
-                    { page: pageId },
-                    "",
-                    `#${pageId}`
-                );
-            }
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        }
-
+        });
 
         // OPEN A HOBBY DETAIL
 
