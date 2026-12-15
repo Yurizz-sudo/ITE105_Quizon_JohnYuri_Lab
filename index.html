@@ -1175,52 +1175,169 @@ A little bit of everything, always learning, and always finding my own way.
                 new technologies and improving my abilities.
             </div>
         </section>
-
         <!-- PROJECTS PAGE -->
 
         <section id="projects" class="section page-view">
-            <h2>💻 My GitHub Projects</h2>
 
-            <p>Here are my programming activities and laboratory tasks.</p>
+            <div class="projects-heading">
+                <span class="projects-label">MY ACADEMIC JOURNEY</span>
 
-            <div class="project-card midterm-card">
-                <details>
-                    <summary>📁 My Midterm Task</summary>
+                <h2>💻 My GitHub Projects</h2>
 
-                    <div class="activity-list">
+                <p>
+                    Explore my programming projects, laboratory tasks,
+                    and activities throughout my learning journey.
+                </p>
+            </div>
 
-                        <div class="activity-item">
-                            <h3>Activity 1</h3>
-                            <p>Three-Dimensional Array</p>
-                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
-                               target="_blank" rel="noopener noreferrer">
-                                View Activity →
-                            </a>
-                        </div>
+            <!-- PROJECT CATEGORY BUTTONS -->
 
-                        <div class="activity-item">
-                            <h3>Activity 2</h3>
-                            <p>Two-Dimensional Array</p>
-                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
-                               target="_blank" rel="noopener noreferrer">
-                                View Activity →
-                            </a>
-                        </div>
+            <div class="project-tabs">
 
-                        <div class="activity-item">
-                            <h3>Activity 3</h3>
-                            <p>Methods - Grade Computation</p>
-                            <a href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
-                               target="_blank" rel="noopener noreferrer">
-                                View Activity →
-                            </a>
-                        </div>
+                <button
+                    class="project-tab active"
+                    type="button"
+                    data-project-tab="midterm"
+                    aria-pressed="true">
+
+                    💻 Midterm Activities
+
+                </button>
+
+                <button
+                    class="project-tab"
+                    type="button"
+                    data-project-tab="final"
+                    aria-pressed="false">
+
+                    🏆 Final Activities
+
+                </button>
+
+            </div>
+
+
+            <!-- MIDTERM ACTIVITIES -->
+
+            <div class="project-panel" id="midterm-projects">
+
+                <h3 class="project-category-title">
+                    📁 My Midterm Laboratory Activities
+                </h3>
+
+                <div class="project-grid">
+
+                    <!-- ACTIVITY 1 -->
+
+                    <div class="project-card">
+
+                        <div class="project-icon">🧊</div>
+
+                        <h3>Three-Dimensional Array</h3>
+
+                        <p>
+                            A Java programming activity that demonstrates
+                            the use and implementation of three-dimensional arrays.
+                        </p>
+
+                        <a
+                            href="Laboratory_Documentation.pdf/Laboratory_Task/Task1_3D-java.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            📄 View PDF →
+
+                        </a>
 
                     </div>
-                </details>
-            </div>
-        </section>
 
+
+                    <!-- ACTIVITY 2 -->
+
+                    <div class="project-card">
+
+                        <div class="project-icon">▦</div>
+
+                        <h3>Two-Dimensional Array</h3>
+
+                        <p>
+                            A Java programming activity focused on organizing
+                            and accessing data using two-dimensional arrays.
+                        </p>
+
+                        <a
+                            href="Laboratory_Documentation.pdf/Laboratory_Task/Task2_2D-java.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            📄 View PDF →
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ACTIVITY 3 -->
+
+                    <div class="project-card">
+
+                        <div class="project-icon">🧮</div>
+
+                        <h3>Methods – Grade Computation</h3>
+
+                        <p>
+                            A Java program that demonstrates the use of methods
+                            to perform grade computation.
+                        </p>
+
+                        <a
+                            href="Laboratory_Documentation.pdf/Laboratory_Task/Task3_Methods-java.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            📄 View PDF →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FINAL ACTIVITIES -->
+
+            <div
+                class="project-panel"
+                id="final-projects"
+                hidden>
+
+                <h3 class="project-category-title">
+                    🏆 My Final Laboratory Activities
+                </h3>
+
+                <div class="project-empty">
+
+                    <div class="project-empty-icon">📂</div>
+
+                    <h3>Final Activities Coming Soon!</h3>
+
+                    <p>
+                        My final programming activities will be displayed here.
+                        Stay tuned for more projects and learning experiences!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="projects-footer">
+                ✦ Keep Learning, Keep Building ✦
+            </div>
+
+        </section>
         <!-- HOBBIES PAGE -->
 
         <section id="hobbies" class="section alternate page-view">
