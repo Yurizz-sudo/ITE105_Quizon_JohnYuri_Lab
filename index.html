@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -420,6 +419,7 @@
             color: var(--muted);
             font-size: 14px;
         }
+
         /* PROJECTS */
 
         #projects {
@@ -918,12 +918,21 @@
             color: #9aa69a;
         }
 
-        /* RESPONSIVE DESIGN */
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        /* TABLETS AND SMALL LAPTOPS */
 
         @media (max-width: 1000px) {
-            .navbar { padding: 14px 6%; }
 
-            .menu-toggle { display: inline-flex; }
+            .navbar {
+                padding: 14px 6%;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
 
             .nav-links {
                 display: none;
@@ -941,7 +950,9 @@
                 box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
             }
 
-            .nav-links.active { display: flex; }
+            .nav-links.active {
+                display: flex;
+            }
 
             .nav-links a {
                 display: flex;
@@ -950,38 +961,70 @@
                 padding: 12px 15px;
                 border-radius: 10px;
             }
+
+            .hero {
+                padding-left: 7%;
+                padding-right: 7%;
+            }
+
+            .hero-content {
+                gap: 35px;
+            }
+
+            .about-content {
+                gap: 35px;
+            }
         }
 
+        /* TABLETS AND MOBILE PHONES */
+
         @media (max-width: 768px) {
-            .skills-grid { grid-template-columns: 1fr; }
-            .skill-card { padding: 22px; }
 
             .hero {
                 min-height: auto;
-                padding: 65px 7%;
+                padding: 60px 7%;
             }
 
             .hero-content {
                 grid-template-columns: 1fr;
-                gap: 42px;
+                gap: 40px;
                 text-align: center;
             }
 
-            .hero-photo-wrap { grid-row: 1; }
+            .hero-photo-wrap {
+                grid-row: 1;
+            }
 
             .hero-photo {
                 width: min(72vw, 260px);
                 height: 300px;
             }
 
-            .hero-buttons { justify-content: center; }
+            .hero h1 {
+                font-size: clamp(32px, 8vw, 48px);
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
 
             .hero-text > p:not(.subtitle) {
                 margin-left: auto;
                 margin-right: auto;
             }
 
-            .section { padding: 60px 7%; }
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .section {
+                min-height: auto;
+                padding: 60px 7%;
+            }
+
+            .section h2 {
+                font-size: 28px;
+            }
 
             .about-content {
                 grid-template-columns: 1fr;
@@ -991,6 +1034,27 @@
             .about-photo {
                 max-width: 260px;
                 height: 320px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-card {
+                padding: 22px;
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hobby-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .hobby-card img {
+                height: 200px;
             }
 
             .hobby-detail-content {
@@ -1003,13 +1067,144 @@
                 max-height: 420px;
                 margin: 0 auto;
             }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
         }
 
-        @media (max-width: 600px) {
-            .contact-container { grid-template-columns: 1fr; }
+        /* SMALL MOBILE PHONES */
+
+        @media (max-width: 480px) {
+
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero {
+                padding: 45px 6%;
+            }
+
+            .hero-content {
+                gap: 32px;
+            }
+
+            .hero-photo {
+                width: min(75vw, 230px);
+                height: 270px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h2 {
+                font-size: 18px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                letter-spacing: 3px;
+            }
+
+            .hero-text > p:not(.subtitle) {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .btn {
+                text-align: center;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+
+            .section h2 {
+                font-size: 25px;
+            }
+
+            .about-photo {
+                max-width: 230px;
+                height: 280px;
+            }
+
+            .skill-card {
+                gap: 14px;
+                padding: 18px;
+            }
+
+            .skill-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 23px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-tab {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .hobby-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobby-card img {
+                height: 230px;
+            }
+
+            .hobby-detail-content {
+                padding: 15px;
+            }
+
+            .contact-card {
+                padding: 24px 16px;
+            }
+
+            footer {
+                padding: 20px 12px;
+                font-size: 13px;
+            }
         }
+
+        /* TOUCHSCREEN DEVICES */
+
+        @media (hover: none) {
+
+            .skill-card:hover,
+            .project-card:hover,
+            .hobby-card:hover,
+            .contact-card:hover,
+            .btn:hover {
+                transform: none;
+            }
+
+            .hobby-card:hover img {
+                transform: none;
+            }
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -1018,6 +1213,7 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
     </style>
 </head>
 
@@ -1175,6 +1371,7 @@ A little bit of everything, always learning, and always finding my own way.
                 new technologies and improving my abilities.
             </div>
         </section>
+
         <!-- PROJECTS PAGE -->
 
         <section id="projects" class="section page-view">
@@ -1216,7 +1413,6 @@ A little bit of everything, always learning, and always finding my own way.
 
             </div>
 
-
             <!-- MIDTERM ACTIVITIES -->
 
             <div class="project-panel" id="midterm-projects">
@@ -1251,7 +1447,6 @@ A little bit of everything, always learning, and always finding my own way.
 
                     </div>
 
-
                     <!-- ACTIVITY 2 -->
 
                     <div class="project-card">
@@ -1275,7 +1470,6 @@ A little bit of everything, always learning, and always finding my own way.
                         </a>
 
                     </div>
-
 
                     <!-- ACTIVITY 3 -->
 
@@ -1305,7 +1499,6 @@ A little bit of everything, always learning, and always finding my own way.
 
             </div>
 
-
             <!-- FINAL ACTIVITIES -->
 
             <div
@@ -1332,12 +1525,12 @@ A little bit of everything, always learning, and always finding my own way.
 
             </div>
 
-
             <div class="projects-footer">
                 ✦ Keep Learning, Keep Building ✦
             </div>
 
         </section>
+
         <!-- HOBBIES PAGE -->
 
         <section id="hobbies" class="section alternate page-view">
@@ -1527,530 +1720,529 @@ A little bit of everything, always learning, and always finding my own way.
 
     <!-- JAVASCRIPT -->
 
-  
-<script>
-    // ==========================================
-    // SELECT ELEMENTS
-    // ==========================================
+    <script>
+        // ==========================================
+        // SELECT ELEMENTS
+        // ==========================================
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
 
-    const navigationItems = document.querySelectorAll(".nav-links a");
-    const pageViews = document.querySelectorAll(".page-view");
+        const navigationItems = document.querySelectorAll(".nav-links a");
+        const pageViews = document.querySelectorAll(".page-view");
 
-    const hobbyGallery = document.getElementById("hobby-gallery");
-    const hobbyDetail = document.getElementById("hobby-detail");
+        const hobbyGallery = document.getElementById("hobby-gallery");
+        const hobbyDetail = document.getElementById("hobby-detail");
 
-    const hobbyCards = document.querySelectorAll(".hobby-card");
-    const backToHobbies = document.getElementById("backToHobbies");
+        const hobbyCards = document.querySelectorAll(".hobby-card");
+        const backToHobbies = document.getElementById("backToHobbies");
 
-    // ==========================================
-    // MAIN PAGE NAVIGATION
-    // ==========================================
+        // ==========================================
+        // MAIN PAGE NAVIGATION
+        // ==========================================
 
-    function showPage(pageId, updateHistory = true) {
+        function showPage(pageId, updateHistory = true) {
 
-        const selectedPage = document.getElementById(pageId);
+            const selectedPage = document.getElementById(pageId);
 
-        // Prevent invalid page navigation.
-        if (!selectedPage || !selectedPage.classList.contains("page-view")) {
-            return;
-        }
-
-        // Hide all pages.
-        pageViews.forEach(page => {
-            page.classList.remove("active-page");
-        });
-
-        // Show selected page.
-        selectedPage.classList.add("active-page");
-
-        // Update active navigation link.
-        navigationItems.forEach(link => {
-
-            const isActive =
-                link.getAttribute("href") === "#" + pageId;
-
-            link.classList.toggle("active", isActive);
-
-            if (isActive) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
+            // Prevent invalid page navigation.
+            if (!selectedPage || !selectedPage.classList.contains("page-view")) {
+                return;
             }
-        });
 
-        // Close mobile menu.
-        navLinks.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "☰";
-
-        // Update browser URL.
-        if (updateHistory) {
-            history.pushState(
-                { page: pageId },
-                "",
-                "#" + pageId
-            );
-        }
-
-        // Return to top.
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    // ==========================================
-    // HOBBY INFORMATION AND RATINGS
-    // ==========================================
-
-    const hobbyData = {
-
-        "again": {
-            title: "Again My Life",
-            image: "Image/Kdrama.jpg",
-            category: "Korean Drama",
-            year: "2022",
-            genre: "Action • Crime • Drama • Fantasy",
-
-            ratings: [
-                {
-                    score: "7.7/10",
-                    source: "IMDb rating",
-                    url: "https://www.imdb.com/title/tt15580450/"
-                }
-            ],
-
-            description:
-                "A prosecutor investigating a powerful corrupt politician is given another chance at life. With a second opportunity, he prepares to uncover corruption and bring his enemy to justice.",
-
-            personal:
-                "I enjoy this drama because of its interesting storyline, clever plot, and the way it combines action, mystery, and justice."
-        },
-
-        "eighty-six": {
-            title: "86 -EIGHTY SIX-",
-            image: "Image/Anime.jpg",
-            category: "Anime",
-            year: "2021–2022",
-            genre: "Sci-Fi • Drama • Action",
-
-            ratings: [
-                {
-                    score: "8.35/10",
-                    source: "MyAnimeList score",
-                    url: "https://myanimelist.net/anime/41457/86"
-                }
-            ],
-
-            description:
-                "In a world divided by conflict, a group of young soldiers known as the Eighty-Six fight on the battlefield while facing discrimination and difficult realities.",
-
-            personal:
-                "This is one of my favorite anime because of its emotional storytelling, memorable characters, and meaningful themes."
-        },
-
-        "mlbb": {
-            title: "Mobile Legends: Bang Bang",
-            image: "Image/GAME.jpg",
-            category: "Mobile Game",
-            year: "2016",
-            genre: "MOBA • Strategy • Multiplayer",
-
-            ratings: [
-                {
-                    score: "3.8/5",
-                    source: "Google Play Store • 39.3M reviews",
-                    url: "https://play.google.com/store/apps/details?gl=ph&hl=en&id=com.mobile.legends"
-                },
-                {
-                    score: "4.1/5",
-                    source: "Apple App Store Philippines • 1.3M ratings",
-                    url: "https://apps.apple.com/ph/app/mobile-legends-bang-bang/id1160056295"
-                }
-            ],
-
-            description:
-                "Mobile Legends: Bang Bang is a multiplayer online battle arena game where players work together in teams and use different heroes with unique abilities. Players cooperate, plan strategies, and compete against another team.",
-
-            personal:
-                "I enjoy playing Mobile Legends during my free time. It is a fun way to experience teamwork, strategy, and friendly competition."
-        },
-
-        "wistoria": {
-            title: "Wistoria: Wand and Sword",
-            image: "Image/Manga.jpg",
-            category: "Manga",
-            year: "2020–Present",
-            genre: "Fantasy • Action • Adventure",
-
-            ratings: [
-                {
-                    score: "7.88/10",
-                    source: "MyAnimeList-attributed manga score",
-                    url: "https://airichart.com/manga/746814d0-a38b-40e5-98ea-4f7d4e09c56e"
-                }
-            ],
-
-            description:
-                "Will Serfort attends a magic academy despite being unable to use magic. Instead, he relies on his sword skills as he works toward a promise that matters deeply to him.",
-
-            personal:
-                "I enjoy fantasy stories with interesting worlds, unique abilities, and characters who continue working toward their goals."
-        },
-
-        "solo-leveling": {
-            title: "Solo Leveling",
-            image: "Image/manwha.jpg",
-            category: "Manhwa",
-            year: "2018",
-            genre: "Action • Fantasy • Adventure",
-
-            ratings: [
-                {
-                    score: "8.54/10",
-                    source: "MyAnimeList manhwa score",
-                    url: "https://myanimelist.net/manga/121496/Solo_Leveling"
-                }
-            ],
-
-            description:
-                "The story follows Sung Jinwoo, a hunter who begins as one of the weakest but gains an unusual ability that allows him to grow stronger through challenging experiences.",
-
-            personal:
-                "I enjoy Solo Leveling because of its artwork, character development, and exciting fantasy storyline."
-        }
-
-    };
-
-    // ==========================================
-    // PROJECT CATEGORY NAVIGATION
-    // ==========================================
-
-    const projectTabs = document.querySelectorAll(".project-tab");
-
-    const midtermProjects = document.getElementById("midterm-projects");
-    const finalProjects = document.getElementById("final-projects");
-
-    projectTabs.forEach(tab => {
-
-        tab.addEventListener("click", () => {
-
-            const selectedCategory = tab.dataset.projectTab;
-
-            // Update active buttons.
-            projectTabs.forEach(button => {
-
-                const isActive = button === tab;
-
-                button.classList.toggle("active", isActive);
-
-                button.setAttribute("aria-pressed", String(isActive));
+            // Hide all pages.
+            pageViews.forEach(page => {
+                page.classList.remove("active-page");
             });
 
-            // Show selected project category.
-            midtermProjects.hidden = selectedCategory !== "midterm";
-            finalProjects.hidden = selectedCategory !== "final";
+            // Show selected page.
+            selectedPage.classList.add("active-page");
 
-        });
+            // Update active navigation link.
+            navigationItems.forEach(link => {
 
-    });
+                const isActive =
+                    link.getAttribute("href") === "#" + pageId;
 
-    // ==========================================
-    // OPEN HOBBY DETAIL
-    // ==========================================
+                link.classList.toggle("active", isActive);
 
-    function openHobbyDetail(hobbyId, updateHistory = true) {
+                if (isActive) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
 
-        const hobby = hobbyData[hobbyId];
+            // Close mobile menu.
+            navLinks.classList.remove("active");
 
-        if (!hobby) return;
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+            menuToggle.textContent = "☰";
 
-        // Make sure Hobbies page is visible.
-        showPage("hobbies", false);
+            // Update browser URL.
+            if (updateHistory) {
+                history.pushState(
+                    { page: pageId },
+                    "",
+                    "#" + pageId
+                );
+            }
 
-        // Update poster.
-        const poster = document.getElementById("detail-poster");
-
-        poster.src = hobby.image;
-        poster.alt = hobby.title;
-
-        // Update title.
-        document.getElementById("detail-title").textContent = hobby.title;
-
-        // Update category, year, and genre.
-        const metaContainer = document.getElementById("detail-meta");
-
-        metaContainer.replaceChildren();
-
-        [hobby.category, hobby.year, hobby.genre].forEach(item => {
-
-            const tag = document.createElement("span");
-
-            tag.className = "hobby-tag";
-            tag.textContent = item;
-
-            metaContainer.appendChild(tag);
-        });
-
-        // Update ratings.
-        const ratingContainer = document.getElementById("detail-rating");
-
-        ratingContainer.replaceChildren();
-
-        hobby.ratings.forEach(rating => {
-
-            const ratingItem = document.createElement("div");
-            ratingItem.className = "rating-item";
-
-            const score = document.createElement("span");
-            score.className = "rating-score";
-            score.textContent = "★ " + rating.score;
-
-            const source = document.createElement("span");
-            source.className = "rating-source";
-            source.textContent = rating.source;
-
-            const link = document.createElement("a");
-            link.className = "rating-link";
-            link.href = rating.url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "View rating source →";
-
-            ratingItem.appendChild(score);
-            ratingItem.appendChild(source);
-            ratingItem.appendChild(link);
-
-            ratingContainer.appendChild(ratingItem);
-        });
-
-        // Rating note.
-        const ratingNote = document.createElement("p");
-
-        ratingNote.className = "rating-note";
-        ratingNote.textContent =
-            "Note: Ratings may change over time depending on user reviews and platform updates.";
-
-        ratingContainer.appendChild(ratingNote);
-
-        // Update descriptions.
-        document.getElementById("detail-description").textContent =
-            hobby.description;
-
-        document.getElementById("detail-personal").textContent =
-            hobby.personal;
-
-        // Update source button.
-        const detailLink = document.getElementById("detail-link");
-
-        detailLink.href = hobby.ratings[0].url;
-        detailLink.hidden = false;
-
-        detailLink.textContent =
-            hobbyId === "mlbb"
-                ? "View App Store Ratings →"
-                : "View Rating Source →";
-
-        // Switch gallery to detail.
-        hobbyGallery.style.display = "none";
-        hobbyDetail.classList.add("active");
-
-        // Update URL.
-        if (updateHistory) {
-            history.pushState(
-                { hobby: hobbyId },
-                "",
-                "#hobby-" + hobbyId
-            );
+            // Return to top.
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+        // ==========================================
+        // HOBBY INFORMATION AND RATINGS
+        // ==========================================
+
+        const hobbyData = {
+
+            "again": {
+                title: "Again My Life",
+                image: "Image/Kdrama.jpg",
+                category: "Korean Drama",
+                year: "2022",
+                genre: "Action • Crime • Drama • Fantasy",
+
+                ratings: [
+                    {
+                        score: "7.7/10",
+                        source: "IMDb rating",
+                        url: "https://www.imdb.com/title/tt15580450/"
+                    }
+                ],
+
+                description:
+                    "A prosecutor investigating a powerful corrupt politician is given another chance at life. With a second opportunity, he prepares to uncover corruption and bring his enemy to justice.",
+
+                personal:
+                    "I enjoy this drama because of its interesting storyline, clever plot, and the way it combines action, mystery, and justice."
+            },
+
+            "eighty-six": {
+                title: "86 -EIGHTY SIX-",
+                image: "Image/Anime.jpg",
+                category: "Anime",
+                year: "2021–2022",
+                genre: "Sci-Fi • Drama • Action",
+
+                ratings: [
+                    {
+                        score: "8.35/10",
+                        source: "MyAnimeList score",
+                        url: "https://myanimelist.net/anime/41457/86"
+                    }
+                ],
+
+                description:
+                    "In a world divided by conflict, a group of young soldiers known as the Eighty-Six fight on the battlefield while facing discrimination and difficult realities.",
+
+                personal:
+                    "This is one of my favorite anime because of its emotional storytelling, memorable characters, and meaningful themes."
+            },
+
+            "mlbb": {
+                title: "Mobile Legends: Bang Bang",
+                image: "Image/GAME.jpg",
+                category: "Mobile Game",
+                year: "2016",
+                genre: "MOBA • Strategy • Multiplayer",
+
+                ratings: [
+                    {
+                        score: "3.8/5",
+                        source: "Google Play Store • 39.3M reviews",
+                        url: "https://play.google.com/store/apps/details?gl=ph&hl=en&id=com.mobile.legends"
+                    },
+                    {
+                        score: "4.1/5",
+                        source: "Apple App Store Philippines • 1.3M ratings",
+                        url: "https://apps.apple.com/ph/app/mobile-legends-bang-bang/id1160056295"
+                    }
+                ],
+
+                description:
+                    "Mobile Legends: Bang Bang is a multiplayer online battle arena game where players work together in teams and use different heroes with unique abilities. Players cooperate, plan strategies, and compete against another team.",
+
+                personal:
+                    "I enjoy playing Mobile Legends during my free time. It is a fun way to experience teamwork, strategy, and friendly competition."
+            },
+
+            "wistoria": {
+                title: "Wistoria: Wand and Sword",
+                image: "Image/Manga.jpg",
+                category: "Manga",
+                year: "2020–Present",
+                genre: "Fantasy • Action • Adventure",
+
+                ratings: [
+                    {
+                        score: "7.88/10",
+                        source: "MyAnimeList-attributed manga score",
+                        url: "https://airichart.com/manga/746814d0-a38b-40e5-98ea-4f7d4e09c56e"
+                    }
+                ],
+
+                description:
+                    "Will Serfort attends a magic academy despite being unable to use magic. Instead, he relies on his sword skills as he works toward a promise that matters deeply to him.",
+
+                personal:
+                    "I enjoy fantasy stories with interesting worlds, unique abilities, and characters who continue working toward their goals."
+            },
+
+            "solo-leveling": {
+                title: "Solo Leveling",
+                image: "Image/manwha.jpg",
+                category: "Manhwa",
+                year: "2018",
+                genre: "Action • Fantasy • Adventure",
+
+                ratings: [
+                    {
+                        score: "8.54/10",
+                        source: "MyAnimeList manhwa score",
+                        url: "https://myanimelist.net/manga/121496/Solo_Leveling"
+                    }
+                ],
+
+                description:
+                    "The story follows Sung Jinwoo, a hunter who begins as one of the weakest but gains an unusual ability that allows him to grow stronger through challenging experiences.",
+
+                personal:
+                    "I enjoy Solo Leveling because of its artwork, character development, and exciting fantasy storyline."
+            }
+
+        };
+
+        // ==========================================
+        // PROJECT CATEGORY NAVIGATION
+        // ==========================================
+
+        const projectTabs = document.querySelectorAll(".project-tab");
+
+        const midtermProjects = document.getElementById("midterm-projects");
+        const finalProjects = document.getElementById("final-projects");
+
+        projectTabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                const selectedCategory = tab.dataset.projectTab;
+
+                // Update active buttons.
+                projectTabs.forEach(button => {
+
+                    const isActive = button === tab;
+
+                    button.classList.toggle("active", isActive);
+
+                    button.setAttribute("aria-pressed", String(isActive));
+                });
+
+                // Show selected project category.
+                midtermProjects.hidden = selectedCategory !== "midterm";
+                finalProjects.hidden = selectedCategory !== "final";
+
+            });
+
         });
-    }
 
-    // ==========================================
-    // CLOSE HOBBY DETAIL
-    // ==========================================
+        // ==========================================
+        // OPEN HOBBY DETAIL
+        // ==========================================
 
-    function closeHobbyDetail(updateHistory = true) {
+        function openHobbyDetail(hobbyId, updateHistory = true) {
 
-        hobbyDetail.classList.remove("active");
-        hobbyGallery.style.display = "block";
+            const hobby = hobbyData[hobbyId];
 
-        if (updateHistory) {
-            history.pushState(
-                { page: "hobbies" },
-                "",
-                "#hobbies"
-            );
+            if (!hobby) return;
+
+            // Make sure Hobbies page is visible.
+            showPage("hobbies", false);
+
+            // Update poster.
+            const poster = document.getElementById("detail-poster");
+
+            poster.src = hobby.image;
+            poster.alt = hobby.title;
+
+            // Update title.
+            document.getElementById("detail-title").textContent = hobby.title;
+
+            // Update category, year, and genre.
+            const metaContainer = document.getElementById("detail-meta");
+
+            metaContainer.replaceChildren();
+
+            [hobby.category, hobby.year, hobby.genre].forEach(item => {
+
+                const tag = document.createElement("span");
+
+                tag.className = "hobby-tag";
+                tag.textContent = item;
+
+                metaContainer.appendChild(tag);
+            });
+
+            // Update ratings.
+            const ratingContainer = document.getElementById("detail-rating");
+
+            ratingContainer.replaceChildren();
+
+            hobby.ratings.forEach(rating => {
+
+                const ratingItem = document.createElement("div");
+                ratingItem.className = "rating-item";
+
+                const score = document.createElement("span");
+                score.className = "rating-score";
+                score.textContent = "★ " + rating.score;
+
+                const source = document.createElement("span");
+                source.className = "rating-source";
+                source.textContent = rating.source;
+
+                const link = document.createElement("a");
+                link.className = "rating-link";
+                link.href = rating.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View rating source →";
+
+                ratingItem.appendChild(score);
+                ratingItem.appendChild(source);
+                ratingItem.appendChild(link);
+
+                ratingContainer.appendChild(ratingItem);
+            });
+
+            // Rating note.
+            const ratingNote = document.createElement("p");
+
+            ratingNote.className = "rating-note";
+            ratingNote.textContent =
+                "Note: Ratings may change over time depending on user reviews and platform updates.";
+
+            ratingContainer.appendChild(ratingNote);
+
+            // Update descriptions.
+            document.getElementById("detail-description").textContent =
+                hobby.description;
+
+            document.getElementById("detail-personal").textContent =
+                hobby.personal;
+
+            // Update source button.
+            const detailLink = document.getElementById("detail-link");
+
+            detailLink.href = hobby.ratings[0].url;
+            detailLink.hidden = false;
+
+            detailLink.textContent =
+                hobbyId === "mlbb"
+                    ? "View App Store Ratings →"
+                    : "View Rating Source →";
+
+            // Switch gallery to detail.
+            hobbyGallery.style.display = "none";
+            hobbyDetail.classList.add("active");
+
+            // Update URL.
+            if (updateHistory) {
+                history.pushState(
+                    { hobby: hobbyId },
+                    "",
+                    "#hobby-" + hobbyId
+                );
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+        // ==========================================
+        // CLOSE HOBBY DETAIL
+        // ==========================================
+
+        function closeHobbyDetail(updateHistory = true) {
+
+            hobbyDetail.classList.remove("active");
+            hobbyGallery.style.display = "block";
+
+            if (updateHistory) {
+                history.pushState(
+                    { page: "hobbies" },
+                    "",
+                    "#hobbies"
+                );
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        // ==========================================
+        // HOBBY CARD EVENTS
+        // ==========================================
+
+        hobbyCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                const hobbyId = card.dataset.hobby;
+
+                openHobbyDetail(hobbyId);
+
+            });
+
         });
-    }
 
-    // ==========================================
-    // HOBBY CARD EVENTS
-    // ==========================================
-
-    hobbyCards.forEach(card => {
-
-        card.addEventListener("click", () => {
-
-            const hobbyId = card.dataset.hobby;
-
-            openHobbyDetail(hobbyId);
-
+        // Back to Hobbies button.
+        backToHobbies.addEventListener("click", () => {
+            closeHobbyDetail();
         });
 
-    });
+        // ==========================================
+        // MAIN NAVIGATION LINKS
+        // ==========================================
 
-    // Back to Hobbies button.
-    backToHobbies.addEventListener("click", () => {
-        closeHobbyDetail();
-    });
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    // ==========================================
-    // MAIN NAVIGATION LINKS
-    // ==========================================
+            link.addEventListener("click", function(event) {
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+                const pageId = this.getAttribute("href").substring(1);
 
-        link.addEventListener("click", function(event) {
+                const targetPage = document.getElementById(pageId);
 
-            const pageId = this.getAttribute("href").substring(1);
+                // Only handle links that point to main pages.
+                if (
+                    targetPage &&
+                    targetPage.classList.contains("page-view")
+                ) {
 
-            const targetPage = document.getElementById(pageId);
+                    event.preventDefault();
 
-            // Only handle links that point to main pages.
-            if (
-                targetPage &&
-                targetPage.classList.contains("page-view")
-            ) {
+                    // Reset hobby detail when opening Hobbies.
+                    if (pageId === "hobbies") {
+                        hobbyDetail.classList.remove("active");
+                        hobbyGallery.style.display = "block";
+                    }
 
-                event.preventDefault();
+                    showPage(pageId);
 
-                // Reset hobby detail when opening Hobbies.
-                if (pageId === "hobbies") {
-                    hobbyDetail.classList.remove("active");
-                    hobbyGallery.style.display = "block";
                 }
 
-                showPage(pageId);
-
-            }
+            });
 
         });
 
-    });
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
 
-    // ==========================================
-    // MOBILE MENU
-    // ==========================================
+        menuToggle.addEventListener("click", () => {
 
-    menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
 
-        const isOpen = navLinks.classList.toggle("active");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.textContent = isOpen ? "×" : "☰";
 
-        menuToggle.textContent = isOpen ? "×" : "☰";
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
 
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
-        );
+        });
 
-    });
+        // ==========================================
+        // BROWSER BACK AND FORWARD
+        // ==========================================
 
-    // ==========================================
-    // BROWSER BACK AND FORWARD
-    // ==========================================
+        window.addEventListener("popstate", () => {
 
-    window.addEventListener("popstate", () => {
+            const currentHash = window.location.hash.substring(1);
 
-        const currentHash = window.location.hash.substring(1);
+            // Restore hobby detail.
+            if (currentHash.startsWith("hobby-")) {
 
-        // Restore hobby detail.
-        if (currentHash.startsWith("hobby-")) {
+                const hobbyId = currentHash.substring(6);
 
-            const hobbyId = currentHash.substring(6);
+                if (hobbyData[hobbyId]) {
+                    openHobbyDetail(hobbyId, false);
+                    return;
+                }
 
-            if (hobbyData[hobbyId]) {
-                openHobbyDetail(hobbyId, false);
-                return;
             }
+
+            // Restore normal page.
+            hobbyDetail.classList.remove("active");
+            hobbyGallery.style.display = "block";
+
+            const pageId = currentHash || "home";
+
+            const validPage = document.getElementById(pageId);
+
+            showPage(
+                validPage && validPage.classList.contains("page-view")
+                    ? pageId
+                    : "home",
+                false
+            );
+
+        });
+
+        // ==========================================
+        // LOAD INITIAL PAGE
+        // ==========================================
+
+        function loadInitialPage() {
+
+            const currentHash = window.location.hash.substring(1);
+
+            // Open hobby detail directly if URL contains a hobby.
+            if (currentHash.startsWith("hobby-")) {
+
+                const hobbyId = currentHash.substring(6);
+
+                if (hobbyData[hobbyId]) {
+                    openHobbyDetail(hobbyId, false);
+                    return;
+                }
+
+            }
+
+            // Otherwise load the requested page.
+            const validPage = document.getElementById(currentHash);
+
+            const initialPage =
+                validPage && validPage.classList.contains("page-view")
+                    ? currentHash
+                    : "home";
+
+            showPage(initialPage, false);
 
         }
 
-        // Restore normal page.
-        hobbyDetail.classList.remove("active");
-        hobbyGallery.style.display = "block";
+        loadInitialPage();
 
-        const pageId = currentHash || "home";
+        // ==========================================
+        // AUTOMATIC COPYRIGHT YEAR
+        // ==========================================
 
-        const validPage = document.getElementById(pageId);
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
 
-        showPage(
-            validPage && validPage.classList.contains("page-view")
-                ? pageId
-                : "home",
-            false
-        );
-
-    });
-
-    // ==========================================
-    // LOAD INITIAL PAGE
-    // ==========================================
-
-    function loadInitialPage() {
-
-        const currentHash = window.location.hash.substring(1);
-
-        // Open hobby detail directly if URL contains a hobby.
-        if (currentHash.startsWith("hobby-")) {
-
-            const hobbyId = currentHash.substring(6);
-
-            if (hobbyData[hobbyId]) {
-                openHobbyDetail(hobbyId, false);
-                return;
-            }
-
-        }
-
-        // Otherwise load the requested page.
-        const validPage = document.getElementById(currentHash);
-
-        const initialPage =
-            validPage && validPage.classList.contains("page-view")
-                ? currentHash
-                : "home";
-
-        showPage(initialPage, false);
-
-    }
-
-    loadInitialPage();
-
-    // ==========================================
-    // AUTOMATIC COPYRIGHT YEAR
-    // ==========================================
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-</script>
+    </script>
 
 </body>
 </html>
